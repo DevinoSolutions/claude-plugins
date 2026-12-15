@@ -1,0 +1,39 @@
+{
+  "name": "marka",
+  "displayName": "Marka",
+  "version": "1.0.0",
+  "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list, publish and cross-post to eBay or Shopify, run pickups and shipping, and find items to buy.",
+  "author": {
+    "name": "Devino Solutions",
+    "email": "support@devino.ca",
+    "url": "https://devino.ca"
+  },
+  "homepage": "https://docs.joinmarka.com/docs/mcp",
+  "repository": "https://github.com/DevinoSolutions/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "marka",
+    "marketplace",
+    "sell used",
+    "second-hand",
+    "ebay fees canada",
+    "ebay selling fees calculator",
+    "etsy fees",
+    "e transfer scam",
+    "facebook marketplace scams",
+    "write a listing",
+    "sell on ebay from shopify",
+    "cross-posting",
+    "local pickup",
+    "shipping labels",
+    "buy used",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": {
+    "marka": {
+      "type": "http",
+      "url": "https://joinmarka.com/api/mcp"
+    }
+  }
+}

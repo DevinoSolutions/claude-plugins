@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Claude plugins for Devino Solutions products. Each plugin wraps the product's remote MCP connector with workflow skills.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -480,6 +480,38 @@
         "mcp"
       ],
       "homepage": "https://demofy.io/docs/mcp"
+    },
+    {
+      "name": "marka",
+      "source": "./plugins/marka",
+      "displayName": "Marka",
+      "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list, publish and cross-post to eBay or Shopify, run pickups and shipping, and find items to buy.",
+      "category": "productivity",
+      "tags": [
+        "marketplace",
+        "ecommerce",
+        "selling",
+        "mcp"
+      ],
+      "keywords": [
+        "marka",
+        "marketplace",
+        "sell used",
+        "second-hand",
+        "ebay fees canada",
+        "ebay selling fees calculator",
+        "etsy fees",
+        "e transfer scam",
+        "facebook marketplace scams",
+        "write a listing",
+        "sell on ebay from shopify",
+        "cross-posting",
+        "local pickup",
+        "shipping labels",
+        "buy used",
+        "mcp"
+      ],
+      "homepage": "https://docs.joinmarka.com/docs/mcp"
     }
   ]
 }

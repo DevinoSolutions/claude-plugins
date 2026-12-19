@@ -21,7 +21,7 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 
 - `bioflow:page.list`: find the page and its public URL.
 - `bioflow:page.get`: the draft and published summaries, so you can describe what differs.
-- `bioflow:page.publish`: publish the draft now. Two-step: a call without `confirmToken` returns a preview of exactly what would go live plus a short-lived `confirmToken` and publishes nothing; a second call carrying that token commits.
+- `bioflow:page.publish`: publish the draft now. Two-step: a call without `confirmToken` is refused with `CONFIRMATION_REQUIRED` and publishes nothing; its `details.wouldPublish` is the preview of exactly what would go live and its `next.args` carries a short-lived `confirmToken`. A second call carrying that token commits.
 - `bioflow:page.schedule_publish`: schedule the draft to publish at `startsAt`, an ISO 8601 timestamp in the future. Same two-step contract: the first call schedules nothing and returns a preview and `confirmToken`; the second call carries the same `startsAt` plus the token.
 
 ## Workflow
@@ -39,5 +39,6 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 - The preview is the expected first response, not a failure. Never say "publish did nothing" after step 4.
 - Never pass a `confirmToken` the user has not approved in this conversation, and never reuse a token.
 - The token expires after 10 minutes. An expired, malformed, or mismatched token is refused with `CONFIRM_TOKEN_INVALID`, and a draft change in between is refused with `STALE_SNAPSHOT`. In either case start again at step 4 and show the new preview.
+- On `ENDORSEMENTS_UNCONFIRMED`, nothing was published. It can come on the first call, before any preview: the page has text an AI assistant wrote or changed that the person has not checked yet. Name the parts the response lists in `details.blocks`, and ask the person to open the page in the BioFlow editor and press Publish there. The editor lists those parts, and their one click confirms them and publishes the page. You cannot confirm it for them, so do not call the publish tools again for this change.
 - On `DANGEROUS_OPS_DISABLED`, publishing is turned off for the workspace. Give the user the settings link from the response (Settings, Connected AI apps) and stop. Only the user can turn it on.
 - If the publish tools are missing, the user did not grant the `publish` scope. Say so and tell them to reconnect with it.

@@ -1,7 +1,7 @@
 {
   "name": "snapvisor",
   "displayName": "SnapVisor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Review visual regression builds from Claude with SnapVisor: see what changed in screenshot diffs, approve or reject builds with confirmation, handle flaky changes, join review threads, and report usage.",
   "author": {
     "name": "Devino Solutions",

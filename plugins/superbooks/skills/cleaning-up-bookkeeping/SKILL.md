@@ -37,6 +37,7 @@ Operations this skill uses:
 ## Workflow
 
 1. Agree the period (default: last calendar month). In one program, fetch `external_transactions_list` for it and `external_categories_list` with `await Promise.all`.
+   Transactions come in pages of 25 unless you pass `limit` (at most 100). While `nextCursor` is not null, call again with it as `cursor`, so the start of the period is not left out.
 2. List the transactions that are uncategorized or that the user flagged. For each, propose a category slug from the category list, based on the merchant and amount.
 3. Show the proposals as a table (date, merchant, amount, current category, proposed category) and let the user approve all, some, or edit them.
 4. Apply the approved ones in one program: one `external_transactions_update_category` call per transaction, each wrapped so one failure does not hide the others. Report what changed and what failed.

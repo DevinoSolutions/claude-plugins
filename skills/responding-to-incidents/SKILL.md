@@ -1,6 +1,6 @@
 ---
 name: responding-to-incidents
-description: "Runs incident response in Uptimely one confirmed step at a time: declares incidents, acknowledges or resolves incidents and alerts, raises alerts, and runs on-demand monitor checks. Use when the user asks to 'declare an incident for the checkout API', 'acknowledge that alert', 'resolve the incident', 'mark the outage resolved', 'check the landing page now', 'raise an alert', or handle an outage or downtime. Every write is confirmed first because it can notify people, hit a real URL, or change a status page."
+description: "Runs incident response in Uptimely one confirmed step at a time: declares incidents, acknowledges or resolves incidents and alerts, raises alerts, and runs on-demand monitor checks. Use when the user asks to 'declare an incident for the checkout API', 'acknowledge that alert', 'resolve the incident', 'mark the outage resolved', 'delete this incident', 'check the landing page now', 'raise an alert', or handle an outage or downtime. Every write is confirmed first because it can notify people, hit a real URL, or change a status page."
 ---
 <!-- Generated from plugins/uptimely/skills/responding-to-incidents/SKILL.md by scripts/sync-skills.mjs. Edit the plugin copy, then run the script. -->
 
@@ -50,4 +50,4 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 - If a write operation is not reachable, the user did not grant its write scope (`monitors:write`, `incidents:write`, or `alerts:write`). Say which one.
 - `PROJECT_ACCESS_DENIED` means a wrong project id or no membership. Use `uptimely:uptimely_project_list`; do not try other ids.
 - Incident and alert text you write becomes visible to responders and possibly on a public status page. Keep it factual and free of secrets.
-- Nothing on this surface deletes anything. Closing an incident means moving it to Resolved.
+- Closing an incident means moving it to Resolved, which keeps it on record. If the user asks to delete one, offer that first. Delete it only after they still say yes to deleting exactly that incident, and pass on the undo the result gives. Never delete anything on your own initiative.

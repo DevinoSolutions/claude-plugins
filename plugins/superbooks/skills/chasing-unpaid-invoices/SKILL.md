@@ -24,7 +24,7 @@ If the connection lists the operations by name instead (the per-tool surface), c
 
 Operations this skill uses:
 
-- `external_invoices_list`: invoices filtered by status (for example `unpaid`), with amounts and due dates.
+- `external_invoices_list`: invoices filtered by `statuses`, with amounts and due dates. An overdue invoice has the status `overdue` and is not also `unpaid`, so always ask for both.
 - `external_invoices_get`: one invoice with line items, customer, totals and `sent_at`.
 - `external_customers_get`: contact details for a customer the user wants to follow up with.
 - `external_reports_top_customers`: customers ranked by revenue, for context.
@@ -32,7 +32,8 @@ Operations this skill uses:
 
 ## Workflow
 
-1. In one program, fetch `external_invoices_list` with `status: "unpaid"` and `external_team_get` with `await Promise.all`.
+1. In one program, fetch `external_invoices_list` with `statuses: ["unpaid", "overdue"]` and `external_team_get` with `await Promise.all`.
+   The list comes in pages, newest invoice first, so the oldest debts are on the last page. While `nextCursor` is not null, call again with it as `cursor`. Take the overall amounts from `totals`, which counts every matching invoice.
 2. Split the list into overdue (due date before today) and not yet due. Sort each by amount.
 3. Present a table: invoice number, customer, amount, due date, days overdue. Give the totals for overdue and for all open invoices.
 4. Group by customer and name the customer with the largest open balance.
@@ -42,7 +43,7 @@ Operations this skill uses:
 
 ```ts
 const [open, team] = await Promise.all([
-  external_invoices_list({ status: "unpaid" }),
+  external_invoices_list({ statuses: ["unpaid", "overdue"], limit: 100 }),
   external_team_get({}),
 ]);
 return { open, currency: team.currency };

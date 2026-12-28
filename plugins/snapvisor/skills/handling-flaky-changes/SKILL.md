@@ -5,7 +5,7 @@ description: "Handles flaky or known visual changes in SnapVisor: ignores or un-
 
 # Flaky and ignored changes in SnapVisor
 
-Silence a single known-noisy change so it stops blocking a build, undo that when needed, and show which tests flake most. Ignoring affects one change; every other diff in the build stays as it is.
+Silence a single known-noisy change so it stops blocking a build, undo that when needed, and show which tests flake most. Ignoring affects one change of one test, in this build and in every later one: when the same change comes back, it is approved without anybody looking. Every other diff in the build stays as it is.
 
 ## Connecting and calling the tools
 
@@ -35,7 +35,7 @@ Operations this skill uses (confirm with `snapvisor:search_tools`):
 
 1. Identify the build and the change the user means. Call `external_listBuildDiffs` and match on the screenshot `name`. If more than one diff matches, list them and ask which one.
 2. Before ignoring, fetch `external_getTest` for that diff's test with `metricsPeriod: "LAST_30_DAYS"` so the user sees whether it really flakes.
-3. Confirm: "Ignore the change on `checkout/date-widget` in build 42?" On a yes, call `external_ignoreChange` with the change id and report the result.
+3. Always ask first, also when the user has already said "ignore it": they may mean this build only. Ask, and wait for the answer in their next message: "Ignore this change on `checkout/date-widget`? From now on it is approved by itself whenever it comes back, until you un-ignore it." On a yes, call `external_ignoreChange` with the change id and report the result.
 4. To un-ignore, find the change with `external_listIgnoredChanges` or `external_listTestChanges` with `ignored: "true"`, confirm, then call `external_unignoreChange`.
 5. For "which tests are flaky", list the project's tests, fetch `external_getTest` for them in one program with `await Promise.all`, and return them sorted by their flakiness metric. Report the top ones with their numbers.
 
@@ -56,6 +56,6 @@ Check the real field names in the `snapvisor:search_tools` declarations before r
 
 ## Rules
 
-- Ignore one change at a time, each after a confirmation. Never ignore every diff in a build to make it pass.
+- Ignore one change at a time, each after a yes to that question. The request itself is not the yes. Never ignore every diff in a build to make it pass.
 - Do not approve or reject builds from this skill; hand off to `reviewing-visual-builds`.
 - Report only metrics the operations returned. If a test has no flakiness data for the period, say so.

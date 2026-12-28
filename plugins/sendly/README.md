@@ -58,7 +58,8 @@ caps. Address validation and list cleaning are metered on your Sendly plan.
 Gates: each area has its own read and write scope (for example `contacts:read` and
 `contacts:write`), and sending needs `emails:send`, `campaigns:send`, or `mailboxes:send`.
 `list_projects` needs no scope. Workflow, suppression, sending, mailbox, project-creation and
-API-key scopes are sensitive: they start unticked on the consent screen. Seven account tools
+API-key scopes are sensitive. Everything Claude asks for starts ticked on the consent screen, so
+untick what you do not want. Seven account tools
 (`create_project`, `create_mailbox`, `delete_mailbox`, `list_api_keys`, `create_api_key`,
 `rotate_api_key`, `revoke_api_key`) are offered only to a person's OAuth connection, never to
 a Sendly API key, which sees 73.

@@ -13,10 +13,10 @@ confirmation before anything reaches an attendee.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-caly`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/3d0909e9-bcc0-425e-84ad-78306332dd7b). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your schedule. On the first tool call Claude opens Caly's sign-in and its
-consent page. The page names the app asking and lists the permissions in groups (read your data;
-create and edit; delete, publish or send; billing; account; members; connected services; support
-tickets; API keys), each with the tools it includes. For Claude every group starts ticked, so
-untick what you do not want. A tool whose permission you did not grant is refused.
+consent page. The page names the app asking and lists nine permissions (read your account; create
+and edit; delete; billing and plan; profile, preferences and account deletion; members and invites;
+connected services; support tickets; API keys), each with the tools it includes. For Claude every
+one starts ticked, so untick what you do not want. A tool whose permission you did not grant is refused.
 
 ## What it connects
 
@@ -49,8 +49,8 @@ validation and confirmation. A failed call throws an Error whose message starts 
 `UNAUTHORIZED`, `NOT_FOUND`, `VALIDATION_FAILED`, `UPSTREAM_ERROR`, `CONFIRMATION_REQUIRED`, or
 `TIMEOUT`. The skills handle both surfaces.
 
-The MCP server stores no tokens. The connection stays until you
-remove it; remove the connector in Claude to stop it.
+The MCP server stores no tokens. Access keeps renewing while you
+use it and ends after a year without use; remove the connector in Claude to stop it sooner.
 
 ## Skills
 

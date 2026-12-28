@@ -27,7 +27,7 @@ Connect the Caly MCP server, confirm it answers, and fix the usual reasons a Cal
 
 ## What the sign-in asks
 
-Caly's consent page names the app asking and lists the permissions in groups: read your data; create and edit; delete, publish or send; billing; account; members; connected services; support tickets; API keys. Each group shows the tools it includes. For Claude every group starts ticked, so untick what you do not want. The skills in this plugin need the first two, and cancelling a booking needs "Delete, publish or send" plus a second confirmed call.
+Caly's consent page names the app asking and lists nine permissions: read your account; create and edit; delete; billing and plan; profile, preferences and account deletion; members and invites; connected services; support tickets; API keys. Each shows the tools it includes. For Claude every one starts ticked, so untick what you do not want. The skills in this plugin need the first two, and cancelling a booking needs "Delete" plus a second confirmed call. Access keeps renewing while it is used and ends after a year without use.
 
 ## Verify the connection
 

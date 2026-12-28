@@ -40,7 +40,7 @@ Every tool in this skill comes from the `sendly` MCP server, the Sendly connecto
 ## Rules
 
 - Never call `sendly:send_campaign` with a `confirmToken`, `sendly:send_email`, or `sendly:send_mailbox_email` without an explicit yes to a stated recipient count. An earlier "send it" before the count was shown is not confirmation.
-- Never send to addresses that are not already contacts in the project. There is no bulk import or arbitrary-recipient send here, and a purchased list is not consent.
+- Send campaigns only to contacts who are already in the project. The connector can also import contacts and email any address, but this skill does neither: a purchased list is not consent.
 - If `sendly:send_test_email` refuses a recipient, explain that tests go only to the owner's own verified address.
 - If the sending tools are missing, the user did not grant the sending scope. Say so; do not look for another way to send.
 - Do not fabricate links, prices, or claims in the copy. Ask for them.

@@ -28,7 +28,7 @@ Connect the Caly MCP server, confirm it answers, and fix the usual reasons a Cal
 
 ## What the sign-in asks
 
-Caly's MCP server shows its own consent page first. It names the app asking (every app is labelled unverified, because anyone can register a name), says the grant covers the Caly tools only for at most 30 days, and shows where the authorization will be sent. Continue, then sign in to Caly and approve if Caly asks. There are no per-tool scopes; one grant covers reading event types, schedules, availability and bookings, and booking, rescheduling and cancelling. Cancelling always needs a second confirmed call. After 30 days Claude asks you to sign in again.
+Caly's consent page names the app asking and lists the permissions in groups: read your data; create and edit; delete, publish or send; billing; account; members; connected services; support tickets; API keys. Each group shows the tools it includes. For Claude every group starts ticked, so untick what you do not want. The skills in this plugin need the first two, and cancelling a booking needs "Delete, publish or send" plus a second confirmed call.
 
 ## Verify the connection
 
@@ -41,7 +41,7 @@ Call `caly:whoami` if it is listed by name. If only `caly:search_tools` and `cal
 Most accounts see Code Mode: `tools/list` shows only `caly:search_tools` and `caly:execute_typescript`, and every Caly tool is called inside the sandbox as `external_<tool>`.
 
 - **"Tool not found" on a named tool:** switch to `caly:search_tools` then `caly:execute_typescript` instead of retrying the direct call.
-- **`UNAUTHORIZED`, an authentication error, or no `caly` tools at all:** the connector is not connected or the 30-day grant ended. Repeat the steps under "Where to connect".
+- **`UNAUTHORIZED`, an authentication error, or no `caly` tools at all:** the connector is not connected or the sign-in expired. Repeat the steps under "Where to connect".
 - **`UPSTREAM_ERROR` or `TIMEOUT`:** Caly itself did not answer in time. Wait a moment and retry a read once; never retry a write without checking whether it landed.
 
 ## Rules

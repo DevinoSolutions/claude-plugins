@@ -1,7 +1,7 @@
 {
   "name": "upapi",
   "displayName": "upAPI",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Turn web pages, PDFs, images, and recordings into usable text from Claude with upAPI: convert pages to Markdown, take screenshots, render PDFs, extract PDF text, OCR images, and transcribe audio and video links.",
   "author": {
     "name": "Devino Solutions",
@@ -27,7 +27,6 @@
     "transcribe audio",
     "transcribe video",
     "speech to text",
-    "word count",
     "mcp"
   ],
   "skills": "./skills",

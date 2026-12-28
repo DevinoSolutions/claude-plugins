@@ -13,7 +13,7 @@ Fetch a page the user names and work from its real content, not from memory.
 Every tool in this skill comes from the `upapi` MCP server, the upAPI connector, and is written here as `upapi:<tool>`.
 
 - **Tools listed by name (the plugin's `?tools=claude` surface):** call them directly, for example `upapi:fetch_markdown_post`.
-- **Only `upapi:search_ops` and `upapi:call_op` listed (the plain URL's compact table):** call `upapi:call_op` with the operation's slug and its input, for example `{ "slug": "fetch-markdown.post", "input": { "url": "https://example.com" } }`. Same account, quota and errors.
+- **`upapi:search_ops` and `upapi:call_op` listed instead (the plain URL's compact table):** call `upapi:call_op` with the operation's slug and its input, for example `{ "slug": "fetch-markdown.post", "input": { "url": "https://example.com" } }`. Same account, quota and errors.
 - **No `upapi` tools at all:** upAPI is not connected yet. Follow the `setup-upapi` skill.
 
 A failed operation comes back as an error result whose text starts with its code, for example `INVALID_INPUT:` or `QUOTA_EXCEEDED:`.

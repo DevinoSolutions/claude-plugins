@@ -12,21 +12,26 @@ confirmation before anything reaches an attendee.
 
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-caly`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/3d0909e9-bcc0-425e-84ad-78306332dd7b). See the [repository README](../../README.md#install) for each path.
 
-Then ask Claude about your schedule. On the first tool call Claude opens Caly's sign-in. Caly
-first shows its own consent page, which names the app asking, says the grant covers the Caly
-tools only for at most 30 days, and shows where the authorization is sent; then you sign in to
-Caly and approve if Caly asks. There are no per-tool scopes: one grant covers every tool below.
+Then ask Claude about your schedule. On the first tool call Claude opens Caly's sign-in and its
+consent page. The page names the app asking and lists nine permissions (read your account; create
+and edit; delete; billing and plan; profile, preferences and account deletion; members and invites;
+connected services; support tickets; API keys), each with the tools it includes. For Claude every
+one starts ticked, so untick what you do not want. A tool whose permission you did not grant is refused.
 
 ## What it connects
 
 Remote MCP server `https://mcp.trycaly.com/mcp` (OAuth 2.1 with PKCE and dynamic client
-registration). It reaches 10 tools:
+registration). The skills use these 10 tools:
 
 - Account and setup (read): `whoami`, `list_event_types`, `get_event_type`, `list_schedules`
 - Availability (read): `find_available_slots`
 - Bookings (read): `list_bookings`, `get_booking`
 - Booking writes: `create_booking`, `reschedule_booking`
 - Cancelling (dangerous, two-step): `cancel_booking`
+
+The connector offers more than the skills use, including tools that change or delete event types,
+calendars and teams, change the plan, or delete the account. Each needs its permission from the
+consent page.
 
 Times go in and come back in UTC ISO 8601. Booking and slot results also carry `startLocal` and
 `endLocal` in your Caly time zone, so a meeting at 10:00 your time is never read as 10:00 UTC.
@@ -44,8 +49,8 @@ validation and confirmation. A failed call throws an Error whose message starts 
 `UNAUTHORIZED`, `NOT_FOUND`, `VALIDATION_FAILED`, `UPSTREAM_ERROR`, `CONFIRMATION_REQUIRED`, or
 `TIMEOUT`. The skills handle both surfaces.
 
-The MCP server stores no tokens. A connection ends 30 days after you approved it, and Claude
-then asks you to sign in again; remove the connector in Claude to stop it sooner.
+The MCP server stores no tokens. Access keeps renewing while you
+use it and ends after a year without use; remove the connector in Claude to stop it sooner.
 
 ## Skills
 

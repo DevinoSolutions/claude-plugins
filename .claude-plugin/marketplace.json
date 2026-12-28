@@ -412,7 +412,6 @@
         "transcribe audio",
         "transcribe video",
         "speech to text",
-        "word count",
         "mcp"
       ],
       "homepage": "https://upapi.io/docs/mcp-clients"

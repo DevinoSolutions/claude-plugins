@@ -29,8 +29,8 @@ offered only when you granted its permission. The skills use these twelve:
 - Publishing (`publish` plus the gates below): `page.publish`, `page.schedule_publish`
 
 Draft edits stay off your live page, with one exception: a new theme preset shows on a
-published page at once. Every write carries an `expectedUpdatedAt` snapshot
-from `page.get` and is refused with `STALE_SNAPSHOT` if the draft changed in between.
+published page at once. Every change to an existing draft carries an `expectedUpdatedAt`
+snapshot from `page.get` and is refused with `STALE_SNAPSHOT` if the draft changed in between.
 `page.publish` and `page.schedule_publish` need the publish permission you grant at sign-in and a
 two-step call. The first call returns a preview of what would go live and a
 short-lived `confirmToken`; only a second call carrying that token commits.

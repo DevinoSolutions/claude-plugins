@@ -64,4 +64,4 @@ Wrap a call in `try { ... } catch (e) { return String(e) }` when it may fail. Er
 - Always show all the diffs before asking for a decision.
 - Image links are signed and expire after about an hour. Hand them over; do not store or archive them.
 - A 403 saying MCP access requires a paid plan means the account is on the Free plan. Say so plainly and do not retry.
-- SnapVisor compares screenshots the user's CI uploaded. Do not offer to capture, upload or edit a screenshot; no operation on this surface can.
+- SnapVisor compares screenshots, normally the ones the user's CI uploaded. This skill reviews them: do not create a build or upload a screenshot from here, although the connector can with the write permission.

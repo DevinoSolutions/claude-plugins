@@ -1,12 +1,12 @@
 ---
 name: editing-page-drafts
-description: "Edits the draft of a BioFlow link-in-bio page: adds, changes, removes, or reorders links, images, products, newsletter signups, booking embeds, and other blocks, renames a page, or creates a new page. Use when the user asks to 'add a link to my YouTube channel', 'update my bio link page', 'rename my page title', 'move the newsletter block to the top', 'remove this link', 'create a new link in bio page', or edit their creator landing page. Changes the draft only; never publishes."
+description: "Edits the draft of a BioFlow link-in-bio page: adds, changes, removes, or reorders links, images, products, newsletter signups, booking embeds, and other blocks, renames a page, changes its theme, or creates a new page. Use when the user asks to 'add a link to my YouTube channel', 'update my bio link page', 'rename my page title', 'change my theme', 'move the newsletter block to the top', 'remove this link', 'create a new link in bio page', or edit their creator landing page. Changes the draft only, except a new theme, which visitors see at once; never publishes."
 ---
 <!-- Generated from plugins/bioflow/skills/editing-page-drafts/SKILL.md by scripts/sync-skills.mjs. Edit the plugin copy, then run the script. -->
 
 # Edit a BioFlow page draft
 
-Make the user's page changes on the draft. The live page does not change until the user publishes through the `publishing-pages` skill. Everything you write also waits for the person: new blocks and reordering, and on a published page the title, description, header pictures, verified badge and social links, go live only after the person confirms that exact content in the BioFlow editor.
+Make the user's page changes on the draft. The live page does not change until the user publishes through the `publishing-pages` skill, with one exception: a new theme preset shows on a published page at once. Everything you write also waits for the person: new blocks and reordering, and on a published page the title, description, header pictures, verified badge and social links, go live only after the person confirms that exact content in the BioFlow editor.
 
 ## Connecting and calling the tools
 
@@ -31,10 +31,10 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 
 1. Call `bioflow:page.list`. If the account has more than one page and the user did not name one, ask which.
 2. Call `bioflow:page.get` and show the current block order in one short list so the user can refer to blocks by position or name.
-3. Restate the change in one line ("Add a link block 'YouTube' to https://youtube.com/@name at the end"). For `bioflow:page.remove_block` and `bioflow:page.update_draft`, which delete or overwrite draft content, wait for the user's explicit yes before the write.
+3. Restate the change in one line ("Add a link block 'YouTube' to https://youtube.com/@name at the end"). For `bioflow:page.remove_block` and `bioflow:page.update_draft`, which delete or overwrite draft content, wait for the user's explicit yes before the write. For a new theme on a published page, name the theme and say that visitors see it at once; "change my theme" is the request, not the yes.
 4. Call `bioflow:page.get` again right before each write and pass its fresh `expectedUpdatedAt`. Then call the write tool.
 5. After each write, report what changed in the draft and the new block id where one was returned.
-6. When the user is done, say the changes are in the draft only, that the person confirms them in the BioFlow editor before they can go live, and offer the `publishing-pages` skill.
+6. When the user is done, say the changes are in the draft only (except a new theme, which is live already on a published page), that the person confirms them in the BioFlow editor before they can go live, and offer the `publishing-pages` skill.
 
 ## Rules
 
@@ -44,5 +44,5 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 - Offer to remove only a block an AI assistant added that the person has not touched since. For any other block, and to empty a page, do not call `bioflow:page.remove_block`: ask the person to remove or hide it in the BioFlow editor. Removing it there deletes it with its form replies and A/B experiments, which is why only the person can.
 - On `FORBIDDEN` from `bioflow:page.remove_block`, nothing was removed. Say so and point the person to the BioFlow editor; do not retry.
 - You can't change an address (the workspace handle, a page's address, the custom domain). Tell the person to change it in BioFlow.
-- The theme's colours and fonts are not held for confirmation.
+- The theme's colours and fonts are not held for confirmation: on a published page visitors see a new `themePresetKey` right away, without a publish. Say so, name the theme you would set, and change it only after the user's yes in their next message.
 - If the write tools are missing, the user did not grant the page write scope. Say so and tell them to reconnect with it.

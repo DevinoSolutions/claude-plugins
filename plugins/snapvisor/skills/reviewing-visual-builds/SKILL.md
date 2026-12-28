@@ -40,6 +40,7 @@ Operations this skill uses (confirm names and inputs with `snapvisor:search_tool
 1. If you do not know the account and project, run one program: `external_getMe({})`, then `external_listProjects` for the account the user means. Ask once if more than one project fits.
 2. Find the build. With no build number given, take the newest from `external_listBuilds` (or the newest on the branch the user named).
 3. In one `snapvisor:execute_typescript` call, fetch `external_getBuild`, `external_listBuildDiffs` and `external_listReviews` together with `await Promise.all([...])` and return a compact summary.
+   Diffs come 30 to a page unless you pass `perPage` (at most 100). Compare the number you have with `pageInfo.total` and fetch the next `page` until you have them all: an approval covers every change in the build, also the ones you didn't show.
 4. Present the build number, branch, commit and status, then the changed screenshots grouped by status (changed, added, removed, failed). Give each its before and after links. Mention reviews already on the build.
 5. If the user wants a decision, restate it ("Approve build 42 in project web; 6 changed screenshots become the baseline") and wait for a clear yes.
 6. Call `external_createReview` with `event: "APPROVE"` or `event: "REJECT"` and the user's reason as `body`. Report the new review, and confirm the build's status with `external_getBuild`.
@@ -49,10 +50,10 @@ Operations this skill uses (confirm names and inputs with `snapvisor:search_tool
 ```ts
 const [build, diffs, reviews] = await Promise.all([
   external_getBuild({ owner, project, buildNumber }),
-  external_listBuildDiffs({ owner, project, buildNumber, needsReview: "true" }),
+  external_listBuildDiffs({ owner, project, buildNumber, needsReview: "true", perPage: "100" }),
   external_listReviews({ owner, project, buildNumber }),
 ]);
-return { build, diffs: diffs.results.map((d) => ({ name: d.name, status: d.status })), reviews };
+return { build, total: diffs.pageInfo.total, diffs: diffs.results.map((d) => ({ name: d.name, status: d.status })), reviews };
 ```
 
 Wrap a call in `try { ... } catch (e) { return String(e) }` when it may fail. Errors read `<CODE>: <details>`; relay the code and details instead of guessing.
@@ -60,7 +61,7 @@ Wrap a call in `try { ... } catch (e) { return String(e) }` when it may fail. Er
 ## Rules
 
 - Never file a review without the user's explicit confirmation in this conversation, and never approve or reject several builds in a loop. One build, one confirmation.
-- Always show the diffs before asking for a decision.
+- Always show all the diffs before asking for a decision.
 - Image links are signed and expire after about an hour. Hand them over; do not store or archive them.
 - A 403 saying MCP access requires a paid plan means the account is on the Free plan. Say so plainly and do not retry.
 - SnapVisor compares screenshots the user's CI uploaded. Do not offer to capture, upload or edit a screenshot; no operation on this surface can.

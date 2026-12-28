@@ -49,9 +49,10 @@ each registered only when you granted its scope. By area:
   `compose_mailbox_email`, `send_mailbox_email`
 - API keys: `list_api_keys`, `create_api_key`, `rotate_api_key`, `revoke_api_key`
 
-`send_campaign` is two-step: a call without `confirm: true` returns the audience size and sends
-nothing; only a second call with `confirm: true` sends. Test sends reach only your own verified
-address. Mail leaves only from domains you verified, within your project's daily and monthly
+A new campaign is addressed to every subscribed contact until its audience is changed to a
+segment or a filter. `send_campaign` is two-step: the first call sends nothing and returns a
+confirm token; only a second call with that token, after your yes, sends. Test sends reach only
+your own verified address. Mail leaves only from domains you verified, within your project's daily and monthly
 caps. Address validation and list cleaning are metered on your Sendly plan.
 
 Gates: each area has its own read and write scope (for example `contacts:read` and

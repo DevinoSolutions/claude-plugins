@@ -28,7 +28,7 @@ Connect the BioFlow MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-BioFlow asks you to sign in, then shows the scopes this connection may use: pages, analytics, contacts, files, draft edits, and publishing. Draft edits never touch the live page. Publishing also needs the workspace "dangerous operations" setting (Settings, Connected AI apps), which is off by default, plus a two-step call that previews what goes live.
+BioFlow asks you to sign in, then shows the scopes this connection may use: pages, analytics, contacts, files, draft edits, and publishing. Draft edits stay off the live page, with one exception: a new theme preset shows on a published page at once. Publishing also needs the workspace "dangerous operations" setting (Settings, Connected AI apps), which is off by default, plus a two-step call that previews what goes live.
 
 ## Verify the connection
 

@@ -28,7 +28,8 @@ tools, each registered only when you granted its scope:
   `page.remove_block`, `page.reorder_blocks`
 - Publishing (`publish` plus the gates below): `page.publish`, `page.schedule_publish`
 
-Draft edits never touch your live page. Every write carries an `expectedUpdatedAt` snapshot
+Draft edits stay off your live page, with one exception: a new theme preset shows on a
+published page at once. Every write carries an `expectedUpdatedAt` snapshot
 from `page.get` and is refused with `STALE_SNAPSHOT` if the draft changed in between.
 `page.publish` and `page.schedule_publish` are gated twice: a workspace "dangerous operations"
 setting that is off by default and only a signed-in person can turn on (Settings, Connected AI

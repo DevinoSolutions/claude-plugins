@@ -14,14 +14,13 @@ This plugin can send real email. Every skill that sends asks you first.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-sendly`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/sendly). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your contacts, campaigns, or deliverability. On the first tool call Claude
-opens the Sendly sign-in page. On the consent screen read scopes are pre-selected, and sending
-and destructive scopes are unchecked behind a warning. A tool whose scope you did not grant is
-never registered for the session.
+opens the Sendly sign-in page. Everything Claude asks for starts ticked on the consent screen, so
+untick what you do not want. A tool whose scope you did not grant is never offered in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.sendly.now/api/mcp` (OAuth 2.1 with PKCE). It reaches 80 tools,
-each registered only when you granted its scope. By area:
+Remote MCP server `https://app.sendly.now/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+offered only when you granted its scope. The main ones, by area:
 
 - Projects and usage: `list_projects`, `get_project`, `create_project`, `get_usage`
 - Contacts: `list_contacts`, `get_contact`, `create_contact`, `update_contact`, `delete_contact`
@@ -58,11 +57,10 @@ caps. Address validation and list cleaning are metered on your Sendly plan.
 Gates: each area has its own read and write scope (for example `contacts:read` and
 `contacts:write`), and sending needs `emails:send`, `campaigns:send`, or `mailboxes:send`.
 `list_projects` needs no scope. Workflow, suppression, sending, mailbox, project-creation and
-API-key scopes are sensitive. Everything Claude asks for starts ticked on the consent screen, so
-untick what you do not want. Seven account tools
+API-key scopes are sensitive. These account tools
 (`create_project`, `create_mailbox`, `delete_mailbox`, `list_api_keys`, `create_api_key`,
 `rotate_api_key`, `revoke_api_key`) are offered only to a person's OAuth connection, never to
-a Sendly API key, which sees 73.
+a Sendly API key.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

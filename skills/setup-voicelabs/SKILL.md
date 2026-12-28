@@ -28,7 +28,7 @@ Connect the VoiceLabs MCP server, confirm it answers, and fix the usual reasons 
 
 ## What the sign-in asks
 
-VoiceLabs asks you to sign in, then shows the scopes: `voice:read` (voices, captures, generations), `voice:generate` (speech and transcription, metered by your plan), and `voice:clone`, which is a separate consent question. Grant `voice:clone` only if you plan to clone voices, and only of speakers who agreed.
+VoiceLabs asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. "Create and edit" covers speech and transcription, metered by your plan, and also cloning a voice from a recording. Clone only your own voice or that of a speaker who agreed.
 
 ## Verify the connection
 

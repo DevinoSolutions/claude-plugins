@@ -21,7 +21,7 @@ Every tool in this skill comes from the `voicelabs` MCP server, the VoiceLabs co
 
 - `voicelabs:list_voice_profiles`: every voice on the account with id, name, description, language, `voice_type` (`preset` or `cloned`), default engine, and generation and sample counts. An empty account returns an `emptyState` message; relay it rather than reporting a failure.
 - `voicelabs:ensure_voice_profile`: make sure a voice with a given `name` exists, creating it from a built-in preset (optional `engine`, `builtinVoiceId`, `language`, `description`). Idempotent: the same name returns the same profile with `created: false`.
-- `voicelabs:clone_voice_profile`: create a cloned voice from a 2 to 30 second recording (`name`, `referenceText` with the exact words spoken, the audio as `audioBase64` or `audioUrl`, optional `language`). Only present when the user granted the `voice:clone` scope.
+- `voicelabs:clone_voice_profile`: create a cloned voice from a 2 to 30 second recording (`name`, `referenceText` with the exact words spoken, the audio as `audioBase64` or `audioUrl`, optional `language`). Only present when the user granted "Create and edit".
 - `voicelabs:search_tools`: lists the exact declarations, including the accepted engines and languages, when you need them.
 
 ## Workflow
@@ -37,4 +37,4 @@ Every tool in this skill comes from the `voicelabs` MCP server, the VoiceLabs co
 - `voicelabs:ensure_voice_profile` only adds built-in presets; do not describe it as cloning.
 - A duplicate name is refused on cloning; pick another name with the user.
 - `QUOTA_EXCEEDED` on cloning means a plan limit on saved cloned voices; relay the message as written and stop.
-- Deleting voices is not available through this connector; point the user to the studio.
+- This skill never deletes a voice on its own. If the user asks to delete one, name the exact voice and say that its samples go with it. `voicelabs:delete_voice_profile` first returns a confirmation; call it again only after the user says yes. If the tool is not listed, the delete permission was not granted; point the user to the studio.

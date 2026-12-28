@@ -12,13 +12,13 @@ Draft, schedule, and publish social posts from your Postify calendar.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-postify`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/postify). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude anything about your calendar. On the first tool call Claude opens the Postify
-sign-in page; pick the scopes you want on the consent screen. A tool whose scope you did not
-grant is never registered for the session.
+sign-in page. Everything Claude asks for starts ticked on the consent screen, so untick what you do
+not want. A tool whose permission you did not grant is never offered in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.usepostify.com/api/mcp` (OAuth 2.1 with PKCE). It reaches 13 tools,
-each registered only when you granted its scope:
+Remote MCP server `https://app.usepostify.com/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+offered only when you granted its permission. The skills use these thirteen:
 
 - Posts and media (`posts:read`): `list_posts`, `get_post`, `get_schedule`, `search_media_library`
 - Inbox (`inbox:read`): `list_inbox_items`
@@ -30,7 +30,10 @@ each registered only when you granted its scope:
 - Publish and delete (`posts:write` plus the gates below): `publish_now`, `delete_post`
 
 `publish_now` and `delete_post` each need their own permission from the sign-in, and a
-confirmation on every call.
+confirmation on every call. A scheduled post goes out at its time without a further question.
+
+The connector offers more than the skills use, including tools that delete, change the plan or
+manage the account. Each needs its own permission from the sign-in.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

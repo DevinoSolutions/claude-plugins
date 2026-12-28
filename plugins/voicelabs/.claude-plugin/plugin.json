@@ -1,7 +1,7 @@
 {
   "name": "voicelabs",
   "displayName": "VoiceLabs",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Turn text into speech and speech into text from Claude with VoiceLabs: read scripts aloud in your voices, make voiceovers, transcribe recordings, and manage and clone voice profiles with consent.",
   "author": {
     "name": "Devino Solutions",

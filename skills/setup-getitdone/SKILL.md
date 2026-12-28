@@ -28,7 +28,7 @@ Connect the GetItDone MCP server, confirm it answers, and fix the usual reasons 
 
 ## What the sign-in asks
 
-GetItDone asks you to sign in, then shows the scopes this connection may use: workspaces and docs, projects, tasks, and task changes. Archiving is the only removal and is reversible in the web app; nothing permanently deletes a task.
+GetItDone asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. The skills in this plugin remove a task only by archiving it, which is reversible. With the delete permission the connector can also delete tasks for good, after a confirmation.
 
 ## Verify the connection
 

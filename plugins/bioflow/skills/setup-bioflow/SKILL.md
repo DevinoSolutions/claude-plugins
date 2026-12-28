@@ -27,7 +27,7 @@ Connect the BioFlow MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-BioFlow asks you to sign in, then shows the scopes this connection may use: pages, analytics, contacts, files, draft edits, and publishing. Draft edits stay off the live page, with one exception: a new theme preset shows on a published page at once. Publishing needs the publish permission and a two-step call that previews what goes live.
+BioFlow asks you to sign in, then shows what this connection may do, from reading your pages to editing, publishing, deleting and billing. Every group Claude asks for starts ticked, so untick what you do not want. Draft edits stay off the live page, with one exception: a new theme preset shows on a published page at once. Publishing needs the publish permission and a two-step call that previews what goes live.
 
 ## Verify the connection
 

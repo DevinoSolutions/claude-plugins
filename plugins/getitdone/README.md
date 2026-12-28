@@ -12,14 +12,13 @@ Review, create, and update tasks in your GetItDone workspaces.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-getitdone`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/getitdone). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your tasks. On the first tool call Claude opens the GetItDone sign-in
-page; pick the scopes you want on the consent screen (`workspaces:read`, `projects:read`,
-`tasks:read`, `tasks:write`). An operation whose scope you did not grant is never reachable
-in the session.
+page. Everything Claude asks for starts ticked on the consent screen, so untick what you do not
+want. An operation whose permission you did not grant is never reachable in the session.
 
 ## What it connects
 
 Remote MCP server `https://app.nowgetitdone.com/api/mcp` (OAuth 2.1 with PKCE). Each tool is
-registered only when you granted its scope. The skills use these eleven:
+offered only when you granted its permission. The skills use these eleven:
 
 - Workspaces and docs (`workspaces:read`): `list_workspaces`, `search_docs`
 - Projects (`projects:read`): `list_projects`
@@ -27,7 +26,7 @@ registered only when you granted its scope. The skills use these eleven:
 - Task changes (`tasks:write`): `create_task`, `update_task`, `complete_task_occurrence`,
   `link_task_dependency`, `archive_task`
 
-Six tools only read. The five writes create and update tasks, mark one day of a repeating task
+The first six only read. The other five create and update tasks, mark one day of a repeating task
 done, add or remove a "blocked by" link, and archive tasks. The skills remove a task
 only by archiving it, which is reversible. The connector can also delete tasks for good, with its
 own permission and a confirmation. Attachment and video-frame URLs

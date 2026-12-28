@@ -27,7 +27,7 @@ Connect the Uptimely MCP server, confirm it answers, and fix the usual reasons a
 
 ## What the sign-in asks
 
-Uptimely asks you to sign in, then shows read scopes (projects, monitors, incidents, alerts, maintenance, on-call, status pages, telemetry) and write scopes (monitors, incidents, alerts). Write tools work as soon as their scopes are granted, so grant only what you want. Review and revoke connected assistants under Connected AI apps in your Uptimely user settings.
+Uptimely asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. Write tools work as soon as their permission is granted. Review and revoke connected assistants under Connected AI apps in your Uptimely user settings.
 
 ## Verify the connection
 

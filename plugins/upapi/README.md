@@ -20,14 +20,13 @@ guest session cannot connect; sign up for a full upAPI account first.
 ## What it connects
 
 Remote MCP server `https://app.upapi.io/api/mcp?tools=claude` (OAuth 2.1 with PKCE). The
-`?tools=claude` table is upAPI's Claude listing: 8 named tools, all computed on upAPI's own
+`?tools=claude` table is upAPI's Claude listing: 7 named tools, all computed on upAPI's own
 browser, PDF, OCR, and transcription infrastructure, read tools listed apart from the one write
 tool:
 
 - Web pages (read): `fetch_markdown_post` (3 units), `screenshot_post` (20 units),
   `html_to_pdf_post` (20 units)
 - Documents and images (read): `pdf_extract_text_post` (2 units), `image_ocr_post` (4 units)
-- Text (read, no network): `text_analyze_post` (1 unit)
 - Transcription: `audio_transcribe_post` (write: starts a GPU job, 10 units) and
   `audio_transcribe_result_get` (read, 1 unit)
 

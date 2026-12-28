@@ -28,17 +28,17 @@ Connect the upAPI MCP server, confirm it answers, and fix the usual reasons an u
 
 ## What the sign-in asks
 
-upAPI asks you to sign in, then shows which app is asking and which workspace's plan and monthly quota its calls count against; with several workspaces you pick one. A guest session cannot connect (`GUEST_FORBIDDEN`); the user signs up for a full account first. Review and revoke connected assistants under Settings > Connected apps in the upAPI dashboard.
+upAPI asks you to sign in, then shows which app is asking and which workspace's plan and monthly quota its calls count against; with several workspaces you pick one. It also lists nine permissions: read your account; create and edit; delete; billing and plan; profile, preferences and account deletion; members and invites; connected services; support tickets; API keys. For Claude every one starts ticked, so untick what you do not want. A guest session cannot connect (`GUEST_FORBIDDEN`); the user signs up for a full account first. Review and revoke connected assistants under Settings > Connected apps in the upAPI dashboard.
 
 ## Verify the connection
 
 Make one call and report what came back in a sentence.
 
-Call `upapi:text_analyze_post` with `{ "text": "upAPI is connected." }`. It runs without network access and costs 1 unit. If only `upapi:search_ops` and `upapi:call_op` are listed, call `upapi:call_op` with `{ "slug": "text-analyze.post", "input": { "text": "upAPI is connected." } }` instead. A word count in the answer means upAPI is connected; say so and continue with the user's task.
+Call `upapi:get_usage` with `{}`. It only reads. An answer with the workspace's plan and what is left of this month's units means upAPI is connected; say so and continue with the user's task.
 
 ## When a tool is missing
 
-- **Only `upapi:search_ops` and `upapi:call_op` (plus a few other tools) are listed:** the connector was added with the plain URL `https://app.upapi.io/api/mcp`, which serves the compact table. Every skill works through `upapi:call_op` with the operation's slug. To get the named tools, re-add the connector with `?tools=claude`.
+- **`upapi:search_ops` and `upapi:call_op` are listed instead of `upapi:fetch_markdown_post` and the other operations:** the connector was added with the plain URL `https://app.upapi.io/api/mcp`, which serves the compact table. Every skill works through `upapi:call_op` with the operation's slug. To get the named tools, re-add the connector with `?tools=claude`.
 - **Only `upapi:search_ops` is listed:** the connection's grant does not include running operations. Disconnect and reconnect upAPI; if only `upapi:search_ops` is still listed, contact support@devino.ca.
 - **`ORGANIZATION_ACCESS_ENDED`:** the user left the workspace this connection was approved for. Reconnect and choose another workspace.
 - **`UNAUTHORIZED`, an authentication error, or no `upapi` tools at all:** the connector is not connected or the sign-in expired. Repeat the steps under "Where to connect".

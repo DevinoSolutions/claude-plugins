@@ -13,7 +13,7 @@ Render a page in a real browser and hand the user the image or PDF they asked fo
 Every tool in this skill comes from the `upapi` MCP server, the upAPI connector, and is written here as `upapi:<tool>`.
 
 - **Tools listed by name (the plugin's `?tools=claude` surface):** call them directly, for example `upapi:screenshot_post`.
-- **Only `upapi:search_ops` and `upapi:call_op` listed (the plain URL's compact table):** call `upapi:call_op` with the slug and input, for example `{ "slug": "screenshot.post", "input": { "url": "https://example.com" } }`.
+- **`upapi:search_ops` and `upapi:call_op` listed instead (the plain URL's compact table):** call `upapi:call_op` with the slug and input, for example `{ "slug": "screenshot.post", "input": { "url": "https://example.com" } }`.
 - **No `upapi` tools at all:** upAPI is not connected yet. Follow the `setup-upapi` skill.
 
 A failed operation comes back as an error result whose text starts with its code, for example `INVALID_INPUT:`.

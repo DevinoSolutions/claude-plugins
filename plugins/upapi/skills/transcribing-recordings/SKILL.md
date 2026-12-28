@@ -12,7 +12,7 @@ Turn a recording at a public URL into a transcript, waiting for long files witho
 Every tool in this skill comes from the `upapi` MCP server, the upAPI connector, and is written here as `upapi:<tool>`.
 
 - **Tools listed by name (the plugin's `?tools=claude` surface):** call them directly, for example `upapi:audio_transcribe_post`.
-- **Only `upapi:search_ops` and `upapi:call_op` listed (the plain URL's compact table):** call `upapi:call_op` with the slug and input, for example `{ "slug": "audio-transcribe.post", "input": { "url": "https://example.com/interview.mp3" } }`.
+- **`upapi:search_ops` and `upapi:call_op` listed instead (the plain URL's compact table):** call `upapi:call_op` with the slug and input, for example `{ "slug": "audio-transcribe.post", "input": { "url": "https://example.com/interview.mp3" } }`.
 - **No `upapi` tools at all:** upAPI is not connected yet. Follow the `setup-upapi` skill.
 
 A failed operation comes back as an error result whose text starts with its code, for example `INVALID_INPUT:`.

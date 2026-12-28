@@ -28,7 +28,7 @@ Connect the uNotes MCP server, confirm it answers, and fix the usual reasons a u
 
 ## What the sign-in asks
 
-uNotes asks you to sign in, then shows read scopes only: library search, schools and courses, documents, flashcards, quizzes, study streak, and quota. There are no write scopes, so nothing in your account can be created, changed, or deleted over this connector.
+uNotes asks you to sign in, then shows what this connection may do: reading (library search, schools and courses, documents, flashcards, quizzes, study streak, quota) and creating or changing things in your account. The skills in this plugin only read.
 
 ## Verify the connection
 

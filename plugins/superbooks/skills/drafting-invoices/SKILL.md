@@ -61,5 +61,5 @@ A call that is out of scope or fails throws an `Error` whose message says what w
 
 - Never call `external_invoices_send` without an explicit confirmation naming the invoice and the recipient in this conversation. Drafting never implies sending, and a send never runs in the same program as other writes.
 - Do not invent rates, hours, or tax. Ask when a price or quantity is missing.
-- No operation moves money; there is no payment tool.
+- Never refund a payment from here; the user does that in the app.
 - Deleting or voiding invoices is not offered here. If the user asks, point them to the SuperBooks app.

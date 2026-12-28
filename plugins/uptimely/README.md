@@ -38,8 +38,8 @@ tools, each registered only when you granted its scope:
 the project it acts on (`projectId`); there is no current project. Access is re-checked against
 your Uptimely membership on every call.
 
-The write tools stay inert until a project owner turns on Allow AI write operations under
-Settings > API Keys. It is off by default. Six write tools reach outside Uptimely: a probe hits
+The write tools work as soon as you grant their scopes at sign-in, so grant only what you want.
+Six write tools reach outside Uptimely: a probe hits
 a real URL, and declaring an incident, saving a postmortem, or changing incident or alert state
 can notify real people and change what a public status page shows. The skills in this plugin ask
 before every write.

@@ -65,5 +65,5 @@ Check the real argument names in the `superbooks:search_tools` declaration befor
 
 - No change without the user's approval of that specific change. Batches are fine once the user approves the batch.
 - Never guess a category slug; use one returned by `external_categories_list`.
-- Deleting transactions, receipts, or categories is not offered here. Destructive operations are off by default for the team; do not ask the user to turn them on.
+- Deleting transactions, receipts, or categories is not offered here. Point the user to the app for that.
 - Each credential is limited to 120 calls a minute. For large batches, work in chunks of about 50 and report progress between them.

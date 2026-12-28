@@ -18,8 +18,8 @@ in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.nowgetitdone.com/api/mcp` (OAuth 2.1 with PKCE). It reaches 11
-tools, each registered only when you granted its scope:
+Remote MCP server `https://app.nowgetitdone.com/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+registered only when you granted its scope. The skills use these eleven:
 
 - Workspaces and docs (`workspaces:read`): `list_workspaces`, `search_docs`
 - Projects (`projects:read`): `list_projects`
@@ -28,8 +28,9 @@ tools, each registered only when you granted its scope:
   `link_task_dependency`, `archive_task`
 
 Six tools only read. The five writes create and update tasks, mark one day of a repeating task
-done, add or remove a "blocked by" link, and archive tasks. Archive is the only removal and is
-reversible in the web app; nothing permanently deletes a task. Attachment and video-frame URLs
+done, add or remove a "blocked by" link, and archive tasks. The skills remove a task
+only by archiving it, which is reversible. The connector can also delete tasks for good, with its
+own permission and a confirmation. Attachment and video-frame URLs
 are short-lived presigned links to your own files.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and

@@ -27,7 +27,7 @@ Connect the SnapVisor MCP server, confirm it answers, and fix the usual reasons 
 
 ## What the sign-in asks
 
-SnapVisor asks you to sign in, then lets you choose which accounts and scopes this connection may use. MCP access needs the SnapVisor Pro plan. Builds and screenshots are uploaded by your CI, so Claude can read and review screenshots but cannot capture or upload one.
+SnapVisor asks you to sign in, then lets you choose which accounts and scopes this connection may use. MCP access needs the SnapVisor Pro plan. Builds and screenshots normally come from your CI; the skills in this plugin read and review them and upload nothing.
 
 ## Verify the connection
 

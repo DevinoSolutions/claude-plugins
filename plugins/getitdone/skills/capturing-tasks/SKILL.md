@@ -1,6 +1,6 @@
 ---
 name: capturing-tasks
-description: "Creates, updates, links, completes, and archives GetItDone tasks, showing extracted tasks before creating them and asking before archiving. Use when the user asks to 'turn these meeting notes into tasks', 'add a task', 'create a to-do', 'add a repeating habit', 'T-123 is waiting on T-120', 'mark this done', 'I did my workout yesterday', 'change the due date', or 'archive finished tasks'. Nothing is permanently deleted."
+description: "Creates, updates, links, completes, and archives GetItDone tasks, showing extracted tasks before creating them and asking before archiving. Use when the user asks to 'turn these meeting notes into tasks', 'add a task', 'create a to-do', 'add a repeating habit', 'T-123 is waiting on T-120', 'mark this done', 'I did my workout yesterday', 'change the due date', or 'archive finished tasks'. Archives, never deletes."
 ---
 
 # Capture and update GetItDone tasks
@@ -43,7 +43,7 @@ If the tool list shows only `getitdone:search_tools` and `getitdone:execute_type
 
 ## Rules
 
-- There is no permanent delete. If the user asks to delete a task, offer to archive it and say archive is reversible.
+- This skill never deletes a task for good. If the user asks to delete a task, offer to archive it and say archive is reversible.
 - Resolve relative dates ("Friday", "yesterday", "next week") to a calendar date and state it before writing.
 - If a dependency link is refused because it would create a loop, report which tasks form the loop.
 - If the write operations are missing, the user did not grant `tasks:write`. Say so and tell them to reconnect with that scope.

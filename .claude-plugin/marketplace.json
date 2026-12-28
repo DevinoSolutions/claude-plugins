@@ -200,7 +200,7 @@
       "name": "unotes",
       "source": "./plugins/unotes",
       "displayName": "uNotes",
-      "description": "Study from Claude with uNotes, read-only: find course notes, past exams, and lab reports in the uNotes library, turn documents into study guides and practice questions, and plan revision from your flashcards, quizzes, and streak.",
+      "description": "Study from Claude with uNotes: find course notes, past exams, and lab reports in the uNotes library, turn documents into study guides and practice questions, and plan revision from your flashcards, quizzes, and streak.",
       "category": "learning",
       "tags": [
         "education",

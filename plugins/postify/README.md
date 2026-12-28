@@ -29,8 +29,8 @@ each registered only when you granted its scope:
 - Drafts and scheduling (`posts:write`): `create_draft`, `reschedule_post`
 - Publish and delete (`posts:write` plus the gates below): `publish_now`, `delete_post`
 
-`publish_now` and `delete_post` are gated twice: an organization setting that only a signed-in
-person can enable, and a confirmation on every call.
+`publish_now` and `delete_post` each need their own permission from the sign-in, and a
+confirmation on every call.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

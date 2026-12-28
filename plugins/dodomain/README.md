@@ -17,8 +17,8 @@ did not grant is never registered for the session.
 
 ## What it connects
 
-Remote MCP server `https://app.dodomain.io/api/mcp` (OAuth 2.1 with PKCE). It reaches 7 tools,
-each registered only when you granted its scope:
+Remote MCP server `https://app.dodomain.io/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+registered only when you granted its scope. The skills use these seven:
 
 - Domain pre-flight (`domains:read`, reads public DNS): `check_domain`
 - Apps (`apps:read`): `list_apps`
@@ -30,8 +30,8 @@ each registered only when you granted its scope:
 
 The first four only read. `create_connect_session` counts against your plan's monthly
 connection quota. Verification checks are rate limited; a repeated recheck is told how many
-seconds to wait. Secret API keys are never returned, and billing is not reachable over the
-connector.
+seconds to wait. With the permissions for it, the connector can also
+create an app or a key, whose secret is shown once, and open your plan and billing.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

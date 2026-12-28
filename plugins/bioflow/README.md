@@ -31,9 +31,8 @@ tools, each registered only when you granted its scope:
 Draft edits stay off your live page, with one exception: a new theme preset shows on a
 published page at once. Every write carries an `expectedUpdatedAt` snapshot
 from `page.get` and is refused with `STALE_SNAPSHOT` if the draft changed in between.
-`page.publish` and `page.schedule_publish` are gated twice: a workspace "dangerous operations"
-setting that is off by default and only a signed-in person can turn on (Settings, Connected AI
-apps), and a two-step call. The first call returns a preview of what would go live and a
+`page.publish` and `page.schedule_publish` need the publish permission you grant at sign-in and a
+two-step call. The first call returns a preview of what would go live and a
 short-lived `confirmToken`; only a second call carrying that token commits.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and

@@ -16,7 +16,7 @@ Every tool in this skill comes from the `uptimely` MCP server, the Uptimely conn
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `uptimely:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects Uptimely and approves that scope.
 - **No `uptimely` tools at all:** Uptimely is not connected yet. Follow the `setup-uptimely` skill.
 
-The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. A denied call throws an Error whose message starts with its code, such as `AI_WRITE_OPS_DISABLED:`. If the operations are listed as individual tools instead, call them directly. The rules below apply on both surfaces.
+The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. A denied call throws an Error whose message starts with its code, such as `SCOPE_MISSING:`. If the operations are listed as individual tools instead, call them directly. The rules below apply on both surfaces.
 
 ## Tools you will use
 
@@ -38,6 +38,5 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 ## Rules
 
 - Never call `uptimely:uptimely_monitor_create` or `uptimely:uptimely_run_monitor_probe` without the user's yes for that exact call, and never put both in one `uptimely:execute_typescript` program.
-- On `AI_WRITE_OPS_DISABLED`, nothing was created. Say a project owner or admin must turn on Allow AI write operations under Settings > API Keys, and pass on the `settingsUrl` if the result includes one.
 - If `uptimely:uptimely_monitor_create` is not reachable, the user did not grant `monitors:write`.
 - Only monitor URLs the user owns or is responsible for. Ask if that is unclear.

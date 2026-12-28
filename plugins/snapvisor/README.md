@@ -28,14 +28,14 @@ registration). The server exposes two tools:
   so several calls cost one round trip. Every call enforces the same authentication, scopes and
   plan rules as the REST API.
 
-Behind them sit 90 operations from SnapVisor's public API: builds and screenshot diffs, reviews
+Behind them sit the operations of SnapVisor's public API: builds and screenshot diffs, reviews
 and reviewers, tests and their changes (ignore and un-ignore), comments on builds, tests and
 media, projects and contributors, automation rules, deployments and domains, members, invites and
-team domains, the media library, and account analytics. Builds and screenshots are uploaded by
-your CI with project tokens; those endpoints are not on this surface, so Claude can read and
-review screenshots but cannot capture, upload or change one.
+team domains, the media library, and account analytics. Builds and screenshots normally come from
+your CI. With the write permission the connector can also create a build and upload screenshots or
+media; the skills in this plugin never do.
 
-Code Mode is the server's default. A server set to the per-tool surface lists the 90 operations
+Code Mode is the server's default. A server set to the per-tool surface lists the operations
 by name (the `operationId`, such as `listBuilds`) instead; the skills handle both.
 
 ## Skills

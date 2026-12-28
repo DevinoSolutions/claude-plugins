@@ -28,7 +28,7 @@ Connect the doDomain MCP server, confirm it answers, and fix the usual reasons a
 
 ## What the sign-in asks
 
-doDomain asks you to sign in, then shows the scopes this connection may use: domain pre-flight, apps, connections, connect sessions, and the write scopes that start sessions and queue rechecks. Starting a connect session uses one unit of your monthly connection quota. Secret API keys and billing are never reachable over the connector.
+doDomain asks you to sign in, then shows the scopes this connection may use: domain pre-flight, apps, connections, connect sessions, and the write scopes that start sessions and queue rechecks. Starting a connect session uses one unit of your monthly connection quota. Creating an app or a key shows its secret once, and plan and billing are separate permissions: leave them out if you do not want them.
 
 ## Verify the connection
 

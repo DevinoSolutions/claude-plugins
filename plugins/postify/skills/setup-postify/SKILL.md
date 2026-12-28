@@ -27,7 +27,7 @@ Connect the Postify MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-Postify asks you to sign in, then shows the scopes this connection may use (posts, inbox, channels, analytics, posting-time suggestions, and draft or schedule changes). Untick anything you do not want; a tool whose scope you did not grant is never registered. Publishing now and deleting posts also need an organization setting that only a signed-in person can turn on, plus a confirmation on every call.
+Postify asks you to sign in, then shows the scopes this connection may use (posts, inbox, channels, analytics, posting-time suggestions, and draft or schedule changes). Untick anything you do not want; a tool whose scope you did not grant is never registered. Publishing now and deleting posts need their own permission and a confirmation on every call.
 
 ## Verify the connection
 

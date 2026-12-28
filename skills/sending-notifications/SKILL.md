@@ -44,7 +44,6 @@ The Notifly server's default surface lists two tools, `notifly:search_tools` and
 - Do not change any argument between the two calls. The token is bound to the exact arguments; a change returns `CONFIRMATION_REQUIRED` again, and you must show the new preview and ask again.
 - Never make both calls in one `notifly:execute_typescript` program, and never pass a `confirmToken` you did not receive from the first call.
 - If the token expired, make the first call again to get a new preview and ask again. Do not reuse an old yes.
-- On `DANGEROUS_OPS_DISABLED`, nothing was sent. Tell the user an administrator must enable AI dangerous operations in Notifly, pass on the `settingsUrl` from the details, and stop.
 - If `notifly:trigger_workflow` is not reachable, the user did not grant `org:event:write`. Say so; the read operations still work.
 - If a send may have failed midway, retry with the same `transactionId` so Notifly deduplicates it. Never create a new `transactionId` for a retry of the same send.
 - A topic or a list of recipients fans out to every member. Name the topic or list every recipient in the preview; if the list is long, suggest a bulk send from the Notifly dashboard instead.

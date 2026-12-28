@@ -16,7 +16,7 @@ Every tool in this skill comes from the `uptimely` MCP server, the Uptimely conn
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `uptimely:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects Uptimely and approves that scope.
 - **No `uptimely` tools at all:** Uptimely is not connected yet. Follow the `setup-uptimely` skill.
 
-The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. A denied call throws an Error whose message starts with its code, such as `AI_WRITE_OPS_DISABLED:`. If the operations are listed as individual tools instead, call them directly. The rules below apply on both surfaces.
+The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. A denied call throws an Error whose message starts with its code, such as `SCOPE_MISSING:`. If the operations are listed as individual tools instead, call them directly. The rules below apply on both surfaces.
 
 ## Tools you will use
 
@@ -45,7 +45,6 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 
 - Never call a write operation without the user's explicit yes for that specific action. A yes covers one call, not the rest of the conversation.
 - Never put more than one write in a `uptimely:execute_typescript` program, and never add a write to a program that reads data.
-- On `AI_WRITE_OPS_DISABLED`, nothing was written and nobody was paged. Tell the user that a project owner or admin must turn on Allow AI write operations under Settings > API Keys, pass on the `settingsUrl` if the result includes one, and stop. Never retry around it.
 - If a write operation is not reachable, the user did not grant its write scope (`monitors:write`, `incidents:write`, or `alerts:write`). Say which one.
 - `PROJECT_ACCESS_DENIED` means a wrong project id or no membership. Use `uptimely:uptimely_project_list`; do not try other ids.
 - Incident and alert text you write becomes visible to responders and possibly on a public status page. Keep it factual and free of secrets.

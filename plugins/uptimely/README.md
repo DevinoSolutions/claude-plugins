@@ -13,13 +13,13 @@ response with confirmation.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-uptimely`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/uptimely). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about a project. On the first tool call Claude opens the Uptimely sign-in page;
-pick the scopes you want on the consent screen. A tool whose scope you did not grant is never
-registered for the session.
+everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A
+tool whose permission you did not grant is never offered in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.getuptimely.com/api/mcp` (OAuth 2.1 with PKCE). It reaches 20
-tools, each registered only when you granted its scope:
+Remote MCP server `https://app.getuptimely.com/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+offered only when you granted its permission. The skills use these twenty:
 
 - Projects (`project:read`): `uptimely_project_list`, `uptimely_project_overview`
 - Monitors (`monitors:read`): `uptimely_monitor_list`, `uptimely_monitor_get`,
@@ -38,11 +38,14 @@ tools, each registered only when you granted its scope:
 the project it acts on (`projectId`); there is no current project. Access is re-checked against
 your Uptimely membership on every call.
 
-The write tools stay inert until a project owner turns on Allow AI write operations under
-Settings > API Keys. It is off by default. Six write tools reach outside Uptimely: a probe hits
+The write tools work as soon as you grant their scopes at sign-in, so grant only what you want.
+Six write tools reach outside Uptimely: a probe hits
 a real URL, and declaring an incident, saving a postmortem, or changing incident or alert state
 can notify real people and change what a public status page shows. The skills in this plugin ask
 before every write.
+
+The connector offers more than the skills use, including tools that delete, change the plan or
+manage the account. Each needs its own permission from the sign-in.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

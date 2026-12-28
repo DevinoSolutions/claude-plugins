@@ -28,7 +28,7 @@ Connect the Notifly MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-Notifly asks you to sign in, then shows the permissions and asks you to pick the Development or Production environment. The six read tools work as soon as you connect. Sending needs the `org:event:write` scope, an organization dangerous-operations setting that is off by default, and a two-step confirmation. Review and revoke connected assistants under Connected AI apps in your Notifly settings.
+Notifly asks you to sign in, then shows the permissions and asks you to pick the Development or Production environment. Every group Claude asks for starts ticked, so untick what you do not want. Sending needs its own permission and a two-step confirmation. Review and revoke connected assistants under Connected AI apps in your Notifly settings.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ Most accounts see Code Mode: `tools/list` shows only `notifly:search_tools` and 
 ## Rules
 
 - Never ask the user for a Notifly password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change Notifly settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in Notifly.
+- Do not change Notifly settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

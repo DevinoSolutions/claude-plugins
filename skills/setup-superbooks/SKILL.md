@@ -28,7 +28,7 @@ Connect the SuperBooks MCP server, confirm it answers, and fix the usual reasons
 
 ## What the sign-in asks
 
-SuperBooks asks you to sign in, then shows the scopes this connection may use. Operations are tiered read, write, and destructive. The eight destructive ones (deletes and voiding an invoice) need full access plus the team setting Settings > AI > "Destructive AI tools", which is off by default. No operation moves money.
+SuperBooks asks you to sign in, then shows the scopes this connection may use. Operations are tiered read, write, and destructive. The destructive ones (deleting, voiding an invoice, refunding a customer's payment) need their own permission and a confirmation on every call.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ SuperBooks serves Code Mode by default: `tools/list` shows only `superbooks:sear
 ## Rules
 
 - Never ask the user for a SuperBooks password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change SuperBooks settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in SuperBooks.
+- Do not change SuperBooks settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

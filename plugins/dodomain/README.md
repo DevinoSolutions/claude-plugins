@@ -12,13 +12,13 @@ Pre-flight, connect, and verify your customers' own domains from your doDomain t
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-dodomain`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/dodomain). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about a domain or your connections. On the first tool call Claude opens the
-doDomain sign-in page; pick the scopes you want on the consent screen. A tool whose scope you
-did not grant is never registered for the session.
+doDomain sign-in page. Everything Claude asks for starts ticked on the consent screen, so untick
+what you do not want. A tool whose permission you did not grant is never offered in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.dodomain.io/api/mcp` (OAuth 2.1 with PKCE). It reaches 7 tools,
-each registered only when you granted its scope:
+Remote MCP server `https://app.dodomain.io/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+registered only when you granted its scope. The skills use these seven:
 
 - Domain pre-flight (`domains:read`, reads public DNS): `check_domain`
 - Apps (`apps:read`): `list_apps`
@@ -30,8 +30,8 @@ each registered only when you granted its scope:
 
 The first four only read. `create_connect_session` counts against your plan's monthly
 connection quota. Verification checks are rate limited; a repeated recheck is told how many
-seconds to wait. Secret API keys are never returned, and billing is not reachable over the
-connector.
+seconds to wait. With the permissions for it, the connector can also
+create an app or a key, whose secret is shown once, and open your plan and billing.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

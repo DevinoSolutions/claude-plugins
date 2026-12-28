@@ -10,7 +10,7 @@ screenshots, HTML-to-PDF, PDF text, OCR, and transcription, all computed by upAP
 /plugin install upapi@devino
 ```
 
-Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-upapi`, or the connector alone through a custom connector (Connectors Directory listing pending). See the [repository README](../../README.md#install) for each path.
+Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-upapi`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/upapi). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude to read a page or a document. On the first tool call Claude opens the upAPI
 sign-in page. The consent screen names the app asking and the upAPI workspace whose plan and

@@ -1,7 +1,7 @@
 # uNotes plugin for Claude
 
 Search the uNotes study library, read documents, and check your flashcards, quizzes, streak, and
-quota. Read-only.
+quota. The skills in this plugin only read; the connector can also create and change things.
 
 ## Install
 
@@ -18,8 +18,8 @@ not grant is never registered for the session.
 
 ## What it connects
 
-Remote MCP server `https://unotes.net/api/mcp` (OAuth 2.1 with PKCE). It lists 8 tools by name,
-each registered only when you granted its scope:
+Remote MCP server `https://unotes.net/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+listed only when you granted its scope. The skills use these eight, which only read:
 
 - Library (`search:read`): `search_library`
 - Schools and courses (`library:read`): `list_schools_courses`
@@ -29,8 +29,9 @@ each registered only when you granted its scope:
 - Study streak (`study:read`): `get_study_streak`
 - Quota (`profile:read`): `get_quota_status`
 
-Every tool is read-only. Nothing creates, edits, uploads, or deletes anything in a uNotes
-account; generating flashcards or quizzes and uploading files stay in the uNotes app.
+The connector has more tools: they make flashcards and quizzes, upload documents, and edit or
+delete your own content, each only with the permission you gave at sign-in. Flashcard sets made
+this way are public in the uNotes library.
 
 `search_library` searches the shared uNotes library of completed public documents, not only
 your own uploads. `list_schools_courses` searches or lists the public school and course catalog

@@ -52,5 +52,5 @@ return started; // generationId per part, or "<CODE>: <details>"
 - Audio links expire after about 15 minutes. If the user comes back later, call `voicelabs:get_generation` again for a fresh link.
 - `QUOTA_EXCEEDED`: the account's allowance for the period is used. Relay the message as written and stop; do not push a plan or retry.
 - `RATE_LIMITED`: wait the `retryAfterSeconds` it names, then continue.
-- `SCOPE_MISSING`: the connection lacks `voice:generate`; the user can reconnect and grant it.
+- `SCOPE_MISSING`: the connection lacks the "Create and edit" permission; the user can reconnect and grant it.
 - Arguments are strict and camelCase (`profileId`, not `profile_id`).

@@ -26,7 +26,7 @@ registration). The server exposes two tools:
 - `execute_typescript`: runs a short TypeScript program that calls those `external_*` functions,
   so several calls cost one round trip. Every call enforces the same scope checks as a direct call.
 
-Behind them sit 45 operations:
+Behind them sit, among others:
 
 - Transactions: `transactions_list`, `transactions_get`, `transactions_update_status`,
   `transactions_update_category`, `transactions_delete`
@@ -44,11 +44,10 @@ Behind them sit 45 operations:
 - Reports: `reports_profit_loss`, `reports_burn_rate`, `reports_runway`, `reports_revenue`,
   `reports_spending`, `reports_balance`, `reports_top_customers`, `reports_recurring_expenses`
 
-The eight destructive operations (the seven `*_delete` operations and `invoices_void`) are
-reachable only when the credential holds full access and a team admin turns on Settings, AI,
-"Destructive AI tools", which is off by default. Without them, 37 operations are reachable.
-`invoices_send` e-mails the invoice to the customer. No operation moves money: bank connections,
-payments and billing exist only in the app. Each credential is limited to 120 calls a minute.
+Deleting, voiding and refunding need the destructive permission from the sign-in and a
+confirmation on every call. `invoices_send` and `invoices_remind` e-mail the customer.
+`invoice_payments_refund` returns a customer's card payment. The skills in this plugin never call
+the delete, void, reminder and refund operations. Each credential is limited to 120 calls a minute.
 
 Code Mode is the server's default. A server set to the per-tool surface lists the operations
 above by name, without the `external_` prefix; the skills handle both.

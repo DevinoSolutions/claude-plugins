@@ -28,7 +28,7 @@ Connect the uNotes MCP server, confirm it answers, and fix the usual reasons a u
 
 ## What the sign-in asks
 
-uNotes asks you to sign in, then shows read scopes only: library search, schools and courses, documents, flashcards, quizzes, study streak, and quota. There are no write scopes, so nothing in your account can be created, changed, or deleted over this connector.
+uNotes asks you to sign in, then shows what this connection may do: reading (library search, schools and courses, documents, flashcards, quizzes, study streak, quota) and creating or changing things in your account. The skills in this plugin only read.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ uNotes lists its tools by name today. If a later server lists only `unotes:searc
 ## Rules
 
 - Never ask the user for a uNotes password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change uNotes settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in uNotes.
+- Do not change uNotes settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

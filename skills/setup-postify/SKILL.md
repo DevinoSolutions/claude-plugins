@@ -28,7 +28,7 @@ Connect the Postify MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-Postify asks you to sign in, then shows the scopes this connection may use (posts, inbox, channels, analytics, posting-time suggestions, and draft or schedule changes). Untick anything you do not want; a tool whose scope you did not grant is never registered. Publishing now and deleting posts also need an organization setting that only a signed-in person can turn on, plus a confirmation on every call.
+Postify asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. A tool whose permission you did not grant is never offered. Publishing now and deleting posts need their own permission and a confirmation on every call.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ Most accounts see Code Mode: `tools/list` shows only `postify:search_tools` and 
 ## Rules
 
 - Never ask the user for a Postify password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change Postify settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in Postify.
+- Do not change Postify settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

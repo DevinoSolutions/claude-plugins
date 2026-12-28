@@ -12,13 +12,13 @@ Edit, publish, and measure your BioFlow link-in-bio pages.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-bioflow`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/bioflow). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your page. On the first tool call Claude opens the BioFlow sign-in page;
-pick the scopes you want on the consent screen. A tool whose scope you did not grant is never
-registered for the session.
+everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A
+tool whose permission you did not grant is never offered in the session.
 
 ## What it connects
 
-Remote MCP server `https://app.getbioflow.com/api/mcp` (OAuth 2.1 with PKCE). It reaches 12
-tools, each registered only when you granted its scope:
+Remote MCP server `https://app.getbioflow.com/api/mcp` (OAuth 2.1 with PKCE). Each tool is
+offered only when you granted its permission. The skills use these twelve:
 
 - Pages (`pages:read`): `page.list`, `page.get`
 - Analytics (`analytics:read`): `analytics.summary`
@@ -28,12 +28,15 @@ tools, each registered only when you granted its scope:
   `page.remove_block`, `page.reorder_blocks`
 - Publishing (`publish` plus the gates below): `page.publish`, `page.schedule_publish`
 
-Draft edits never touch your live page. Every write carries an `expectedUpdatedAt` snapshot
+Draft edits stay off your live page, with one exception: a new theme preset shows on a
+published page at once. Every write carries an `expectedUpdatedAt` snapshot
 from `page.get` and is refused with `STALE_SNAPSHOT` if the draft changed in between.
-`page.publish` and `page.schedule_publish` are gated twice: a workspace "dangerous operations"
-setting that is off by default and only a signed-in person can turn on (Settings, Connected AI
-apps), and a two-step call. The first call returns a preview of what would go live and a
+`page.publish` and `page.schedule_publish` need the publish permission you grant at sign-in and a
+two-step call. The first call returns a preview of what would go live and a
 short-lived `confirmToken`; only a second call carrying that token commits.
+
+The connector offers more than the skills use, including tools that delete, change the plan or
+manage the account. Each needs its own permission from the sign-in.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

@@ -1,6 +1,6 @@
 ---
 name: publishing-pages
-description: "Publishes or schedules a BioFlow page's draft so it goes live, after showing a preview of what changes and getting the user's confirmation. Use when the user asks to 'publish my page', 'go live', 'push my changes live', 'schedule my page to go live Monday at 9am', 'make my link in bio public', or 'update the live page'. Needs the workspace publishing setting plus a two-step confirmation."
+description: "Publishes or schedules a BioFlow page's draft so it goes live, after showing a preview of what changes and getting the user's confirmation. Use when the user asks to 'publish my page', 'go live', 'push my changes live', 'schedule my page to go live Monday at 9am', 'make my link in bio public', or 'update the live page'. Needs the publish permission plus a two-step confirmation."
 ---
 
 # Publish a BioFlow page
@@ -39,5 +39,4 @@ Every tool in this skill comes from the `bioflow` MCP server, the BioFlow connec
 - Never pass a `confirmToken` the user has not approved in this conversation, and never reuse a token.
 - The token expires after 10 minutes. An expired, malformed, or mismatched token is refused with `CONFIRM_TOKEN_INVALID`, and a draft change in between is refused with `STALE_SNAPSHOT`. In either case start again at step 4 and show the new preview.
 - On `ENDORSEMENTS_UNCONFIRMED`, nothing was published. It can come on the first call, before any preview: the page has text an AI assistant wrote or changed that the person has not checked yet. Name the parts the response lists in `details.blocks`, and ask the person to open the page in the BioFlow editor and press Publish there. The editor lists those parts, and their one click confirms them and publishes the page. You cannot confirm it for them, so do not call the publish tools again for this change.
-- On `DANGEROUS_OPS_DISABLED`, publishing is turned off for the workspace. Give the user the settings link from the response (Settings, Connected AI apps) and stop. Only the user can turn it on.
 - If the publish tools are missing, the user did not grant the `publish` scope. Say so and tell them to reconnect with it.

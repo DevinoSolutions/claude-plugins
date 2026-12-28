@@ -28,7 +28,7 @@ Connect the BioFlow MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-BioFlow asks you to sign in, then shows the scopes this connection may use: pages, analytics, contacts, files, draft edits, and publishing. Draft edits never touch the live page. Publishing also needs the workspace "dangerous operations" setting (Settings, Connected AI apps), which is off by default, plus a two-step call that previews what goes live.
+BioFlow asks you to sign in, then shows what this connection may do, from reading your pages to editing, publishing, deleting and billing. Every group Claude asks for starts ticked, so untick what you do not want. Draft edits stay off the live page, with one exception: a new theme preset shows on a published page at once. Publishing needs the publish permission and a two-step call that previews what goes live.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ Most accounts see Code Mode: `tools/list` shows only `bioflow:search_tools` and 
 ## Rules
 
 - Never ask the user for a BioFlow password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change BioFlow settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in BioFlow.
+- Do not change BioFlow settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

@@ -21,13 +21,13 @@ Connect the VoiceLabs MCP server, confirm it answers, and fix the usual reasons 
 
 ### claude.ai, Claude Desktop, and Cowork
 
-1. VoiceLabs is not listed in the Connectors Directory yet, so add it as a custom connector: Settings > Connectors > **Add custom connector**, name it VoiceLabs, and paste `https://app.voicelabs.now/api/mcp`. The Free plan allows one custom connector.
+1. Open the VoiceLabs listing in the Connectors Directory: https://claude.ai/directory/connectors/voicelabs and select **Connect**. In the app you can also search the directory for "VoiceLabs". If the listing does not open, add a custom connector instead: Settings > Connectors > **Add custom connector**, name it VoiceLabs, and paste `https://app.voicelabs.now/api/mcp`.
 2. Sign in to VoiceLabs in the page that opens and approve the consent screen.
 3. On a Team or Enterprise plan, an Owner may need to approve the connector first; members without that permission see a **Request** button.
 
 ## What the sign-in asks
 
-VoiceLabs asks you to sign in, then shows the scopes: `voice:read` (voices, captures, generations), `voice:generate` (speech and transcription, metered by your plan), and `voice:clone`, which is a separate consent question. Grant `voice:clone` only if you plan to clone voices, and only of speakers who agreed.
+VoiceLabs asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. "Create and edit" covers speech and transcription, metered by your plan, and also cloning a voice from a recording. Clone only your own voice or that of a speaker who agreed.
 
 ## Verify the connection
 
@@ -47,5 +47,5 @@ VoiceLabs lists its named tools and the Code Mode pair side by side. A client th
 ## Rules
 
 - Never ask the user for a VoiceLabs password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change VoiceLabs settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in VoiceLabs.
+- Do not change VoiceLabs settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

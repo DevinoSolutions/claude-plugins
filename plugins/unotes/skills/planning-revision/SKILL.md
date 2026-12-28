@@ -34,6 +34,6 @@ Every tool in this skill comes from the `unotes` MCP server, the uNotes connecto
 ## Rules
 
 - All four tools read only the signed-in account. No tool takes a user id; never try to read another person's data.
-- This connector has no write tools, so this skill never changes anything. It cannot create decks or quizzes, record study sessions, or change the streak. Those happen in the uNotes app.
+- This skill only reads: never create decks or quizzes, record study sessions, or change the streak from here.
 - Report only what the tools return. Do not invent scores or progress percentages; the tools do not return them.
 - Do not make plan or price recommendations from the quota data.

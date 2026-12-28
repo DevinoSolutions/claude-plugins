@@ -34,7 +34,7 @@ Every tool in this skill comes from the `unotes` MCP server, the uNotes connecto
 
 ## Rules
 
-- This connector has no write tools. If the user asks to upload, save, edit, or delete a document, say that happens in the uNotes app.
+- This skill only reads: never upload, edit, or delete a document from here.
 - `unotes:search_library` covers the shared public library, so results can come from other students' public uploads. Say so when it matters; it is not the user's private folder.
 - A user's own documents that are not in the public search index can still be read by id. If the user gives you a document id, go straight to `unotes:get_document`.
 - A not-found answer means the id is unknown or not visible to this account. Report it plainly; do not guess at content.

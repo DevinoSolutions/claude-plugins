@@ -28,7 +28,7 @@ Connect the doDomain MCP server, confirm it answers, and fix the usual reasons a
 
 ## What the sign-in asks
 
-doDomain asks you to sign in, then shows the scopes this connection may use: domain pre-flight, apps, connections, connect sessions, and the write scopes that start sessions and queue rechecks. Starting a connect session uses one unit of your monthly connection quota. Secret API keys and billing are never reachable over the connector.
+doDomain asks you to sign in, then shows what this connection may do, from reading your domains and connections to creating, deleting and billing. Every group Claude asks for starts ticked, so untick what you do not want. Starting a connect session uses one unit of your monthly connection quota. Creating an app or a key shows its secret once, and plan and billing are separate permissions: leave them out if you do not want them.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ Most accounts see Code Mode: `tools/list` shows only `dodomain:search_tools` and
 ## Rules
 
 - Never ask the user for a doDomain password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change doDomain settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in doDomain.
+- Do not change doDomain settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

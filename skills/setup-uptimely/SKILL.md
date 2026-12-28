@@ -28,7 +28,7 @@ Connect the Uptimely MCP server, confirm it answers, and fix the usual reasons a
 
 ## What the sign-in asks
 
-Uptimely asks you to sign in, then shows read scopes (projects, monitors, incidents, alerts, maintenance, on-call, status pages, telemetry) and write scopes (monitors, incidents, alerts). Write tools stay inert until a project owner turns on Allow AI write operations under Settings > API Keys; it is off by default. Review and revoke connected assistants under Connected AI apps in your Uptimely user settings.
+Uptimely asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. Write tools work as soon as their permission is granted. Review and revoke connected assistants under Connected AI apps in your Uptimely user settings.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ Most accounts see Code Mode: `tools/list` shows only `uptimely:search_tools` and
 ## Rules
 
 - Never ask the user for a Uptimely password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change Uptimely settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in Uptimely.
+- Do not change Uptimely settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

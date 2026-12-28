@@ -21,9 +21,9 @@ Connect the upAPI MCP server, confirm it answers, and fix the usual reasons an u
 
 ### claude.ai, Claude Desktop, and Cowork
 
-1. upAPI is not in the Connectors Directory yet. Go to Settings > Connectors, select **Add custom connector**, name it upAPI, and paste `https://app.upapi.io/api/mcp?tools=claude`.
+1. Open the upAPI listing in the Connectors Directory: https://claude.ai/directory/connectors/upapi and select **Connect**. In the app you can also search the directory for "upAPI". If the listing does not open, add a custom connector instead: Settings > Connectors > **Add custom connector**, name it upAPI, and paste `https://app.upapi.io/api/mcp?tools=claude`.
 2. Sign in to upAPI in the page that opens and approve the consent screen.
-3. On a Team or Enterprise plan, only an Owner can add a custom connector for the organization.
+3. On a Team or Enterprise plan, an Owner may need to approve the connector first.
 
 ## What the sign-in asks
 

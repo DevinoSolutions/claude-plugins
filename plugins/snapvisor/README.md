@@ -13,9 +13,8 @@ flaky changes, and run the review discussion.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-snapvisor`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/snapvisor). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your builds. On the first tool call Claude opens the SnapVisor consent
-screen; choose the accounts the connection covers and narrow the scopes if you do not want write
-or admin access. MCP access is part of the SnapVisor Pro plan. On the Free plan only `getMe`
-answers, so you can confirm the connection works.
+screen. Everything Claude asks for starts ticked, so untick what you do not want, for example
+deleting or billing. The connector works on every SnapVisor plan, including Free.
 
 ## What it connects
 

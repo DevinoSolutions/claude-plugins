@@ -12,10 +12,8 @@ OAuth on first use; you choose the scopes on the product's consent screen.
 ### 1. claude.ai and Cowork: Plugins directory
 
 On paid plans (Pro, Max, Team, Enterprise), open **Customize > Plugins > Discover**, search for
-the product name, and install it. Ten plugins were submitted to the Claude plugin directory on
-2026-09-24 and appear there once Anthropic approves them; SuperBooks and VoiceLabs are not
-submitted yet. upAPI and Caly were added to this repository on 2026-10-20 and are not submitted
-yet. Demofy was added on 2026-11-02 and is not submitted yet.
+the product name, and install it. A plugin appears there once Anthropic has approved it; until
+then use one of the paths below.
 
 ### 2. Claude Code: community marketplace
 
@@ -75,14 +73,14 @@ available in Claude Code when you sign in with the same account.
 | [Notifly](https://notifly.io/docs/connecting-ai-assistants) | [claude.ai/directory/connectors/notifly](https://claude.ai/directory/connectors/notifly) | `https://api.notifly.io/mcp` | `notifly` | `checking-notification-delivery`, `reviewing-notification-workflows`, `sending-notifications`, `setup-notifly` |
 | [SnapVisor](https://snapvisor.io/docs/agents/mcp-server) | [claude.ai/directory/connectors/snapvisor](https://claude.ai/directory/connectors/snapvisor) | `https://mcp.snapvisor.io` | `snapvisor` | `discussing-builds`, `handling-flaky-changes`, `reporting-snapvisor-usage`, `reviewing-visual-builds`, `setup-snapvisor` |
 | [SuperBooks](https://docs.superbooks.io/mcp) | [claude.ai/directory/connectors/superbooks](https://claude.ai/directory/connectors/superbooks) | `https://api.superbooks.io/mcp` | `superbooks` | `chasing-unpaid-invoices`, `cleaning-up-bookkeeping`, `drafting-invoices`, `reading-financial-reports`, `setup-superbooks` |
-| [VoiceLabs](https://voicelabs.now/docs/connecting-ai-assistants) | pending | `https://app.voicelabs.now/api/mcp` | `voicelabs` | `managing-voice-library`, `reading-text-aloud`, `transcribing-audio`, `setup-voicelabs` |
-| [upAPI](https://upapi.io/docs/mcp-clients) | pending | `https://app.upapi.io/api/mcp?tools=claude` | `upapi` | `capturing-web-pages`, `extracting-document-text`, `reading-web-pages`, `transcribing-recordings`, `setup-upapi` |
+| [VoiceLabs](https://voicelabs.now/docs/connecting-ai-assistants) | [claude.ai/directory/connectors/voicelabs](https://claude.ai/directory/connectors/voicelabs) | `https://app.voicelabs.now/api/mcp` | `voicelabs` | `managing-voice-library`, `reading-text-aloud`, `transcribing-audio`, `setup-voicelabs` |
+| [upAPI](https://upapi.io/docs/mcp-clients) | [claude.ai/directory/connectors/upapi](https://claude.ai/directory/connectors/upapi) | `https://app.upapi.io/api/mcp?tools=claude` | `upapi` | `capturing-web-pages`, `extracting-document-text`, `reading-web-pages`, `transcribing-recordings`, `setup-upapi` |
 | [Caly](https://trycaly.com/agent-setup/) | [claude.ai/directory/3d0909e9-…](https://claude.ai/directory/3d0909e9-bcc0-425e-84ad-78306332dd7b) | `https://mcp.trycaly.com/mcp` | `caly` | `booking-meetings`, `finding-meeting-times`, `managing-bookings`, `setup-caly` |
 | [Demofy](https://demofy.io/docs/mcp) | pending | `https://app.demofy.io/api/mcp` | `demofy` | `editing-demos`, `making-demo-videos`, `managing-demos`, `setup-demofy` |
 
 The directory links follow Anthropic's permanent listing format and the published slugs; Caly's
-link is the listing id from Anthropic's directory feed. VoiceLabs, upAPI and Demofy are not listed
-yet, so they use a custom connector for now.
+link is the listing id from Anthropic's directory feed. Demofy is not listed yet, so it
+uses a custom connector for now.
 
 ## Tool surfaces
 

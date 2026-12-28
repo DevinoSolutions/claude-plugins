@@ -47,5 +47,5 @@ Most accounts see Code Mode: `tools/list` shows only `getitdone:search_tools` an
 ## Rules
 
 - Never ask the user for a GetItDone password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change GetItDone settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in GetItDone.
+- Do not change GetItDone settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

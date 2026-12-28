@@ -9,7 +9,7 @@ Turn text into speech in your VoiceLabs voices and transcribe audio to text.
 /plugin install voicelabs@devino
 ```
 
-Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-voicelabs`, or the connector alone through a custom connector (Connectors Directory listing pending). See the [repository README](../../README.md#install) for each path.
+Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-voicelabs`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/voicelabs). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude to read something aloud or transcribe a clip. On the first tool call Claude opens
 the VoiceLabs consent screen. Everything Claude asks for starts ticked, so untick what you do not

@@ -47,5 +47,5 @@ uNotes lists its tools by name today. If a later server lists only `unotes:searc
 ## Rules
 
 - Never ask the user for a uNotes password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change uNotes settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in uNotes.
+- Do not change uNotes settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

@@ -47,5 +47,5 @@ Most accounts see Code Mode: `tools/list` shows only `notifly:search_tools` and 
 ## Rules
 
 - Never ask the user for a Notifly password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change Notifly settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in Notifly.
+- Do not change Notifly settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

@@ -28,7 +28,7 @@ Connect the SnapVisor MCP server, confirm it answers, and fix the usual reasons 
 
 ## What the sign-in asks
 
-SnapVisor asks you to sign in, then lets you choose which accounts and scopes this connection may use. MCP access needs the SnapVisor Pro plan. Builds and screenshots normally come from your CI; the skills in this plugin read and review them and upload nothing.
+SnapVisor asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. The connector works on every SnapVisor plan, including Free. Builds and screenshots normally come from your CI; the skills in this plugin read and review them and upload nothing.
 
 ## Verify the connection
 
@@ -48,5 +48,5 @@ SnapVisor serves Code Mode by default: `tools/list` shows only `snapvisor:search
 ## Rules
 
 - Never ask the user for a SnapVisor password, API key, or access token in the chat. OAuth happens in the browser.
-- Do not change SnapVisor settings on the user's behalf. Settings that unlock writes are turned on by a signed-in person in SnapVisor.
+- Do not change SnapVisor settings while setting up.
 - The verification call reads only. Do not create, send, or publish anything while setting up.

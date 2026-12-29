@@ -38,7 +38,7 @@ Call `caly:whoami` if it is listed by name. If only `caly:search_tools` and `cal
 
 ## When a tool is missing
 
-Most accounts see Code Mode: `tools/list` shows only `caly:search_tools` and `caly:execute_typescript`, and every Caly tool is called inside the sandbox as `external_<tool>`.
+Caly lists its tools by name, together with `caly:search_tools` and `caly:execute_typescript` (Code Mode). If only those two are listed, every Caly tool is called inside the sandbox as `external_<tool>`.
 
 - **"Tool not found" on a named tool:** switch to `caly:search_tools` then `caly:execute_typescript` instead of retrying the direct call.
 - **`UNAUTHORIZED`, an authentication error, or no `caly` tools at all:** the connector is not connected or the sign-in expired. Repeat the steps under "Where to connect".

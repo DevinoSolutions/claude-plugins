@@ -12,7 +12,7 @@ Answer "when can this meeting happen" from the user's live Caly event types, sch
 Every tool in this skill comes from the `caly` MCP server, the Caly connector, and is written here as `caly:<tool>`.
 
 - **Tools listed by name:** call them directly, for example `caly:find_available_slots`.
-- **Only `caly:search_tools` and `caly:execute_typescript` listed (Code Mode, the default):** call `caly:search_tools` first, then call each tool inside `caly:execute_typescript` as `external_<tool>` (for example `external_find_available_slots`); the program must `return` its result. Batch independent reads with `Promise.all`. Validation and confirmation are identical on both surfaces.
+- **Only `caly:search_tools` and `caly:execute_typescript` listed (Code Mode):** call `caly:search_tools` first, then call each tool inside `caly:execute_typescript` as `external_<tool>` (for example `external_find_available_slots`); the program must `return` its result. Batch independent reads with `Promise.all`. Validation and confirmation are identical on both surfaces.
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
 - **No `caly` tools at all:** Caly is not connected yet. Follow the `setup-caly` skill.
 

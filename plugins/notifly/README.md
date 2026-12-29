@@ -15,7 +15,8 @@ Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-co
 Then ask Claude about your notification setup. On the first tool call Claude opens the Notifly
 sign-in page. The consent screen lists the permissions and an environment picker (Development or
 Production); the connection acts on the environment you pick. Everything Claude asks for starts
-ticked, so untick what you do not want. A tool whose permission you did not grant is never offered.
+ticked, so untick what you do not want. A tool whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 

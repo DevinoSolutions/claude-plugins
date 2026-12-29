@@ -27,7 +27,7 @@ Connect the Postify MCP server, confirm it answers, and fix the usual reasons a 
 
 ## What the sign-in asks
 
-Postify asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. A tool whose permission you did not grant is never offered. Publishing now and deleting posts need their own permission and a confirmation on every call.
+Postify asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. A tool whose permission you did not grant stays off until you allow it: Claude can send you a link for that. After your yes it works at once when you reconnect Postify, otherwise from its next sign-in refresh, which can take weeks. Publishing now and deleting posts need their own permission and a confirmation on every call.
 
 ## Verify the connection
 

@@ -28,7 +28,7 @@ Connect the SuperBooks MCP server, confirm it answers, and fix the usual reasons
 
 ## What the sign-in asks
 
-SuperBooks asks you to sign in, then shows the scopes this connection may use. Operations are tiered read, write, and destructive. The destructive ones (deleting, voiding an invoice, refunding a customer's payment) need their own permission and a confirmation on every call.
+SuperBooks asks you to sign in, then shows the scopes this connection may use. They are grouped: read; create and edit; delete; billing; account; team; connections; support; API keys. The destructive operations (deleting, voiding an invoice, refunding a customer's payment) need their own permission and a confirmation on every call.
 
 ## Verify the connection
 

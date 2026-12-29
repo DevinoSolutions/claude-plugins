@@ -13,7 +13,8 @@ Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-co
 
 Then ask Claude about your tasks. On the first tool call Claude opens the GetItDone sign-in
 page. Everything Claude asks for starts ticked on the consent screen, so untick what you do not
-want. An operation whose permission you did not grant is never reachable in the session.
+want. An operation whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 
@@ -23,14 +24,18 @@ offered only when you granted its permission. The skills use these eleven:
 - Workspaces and docs (`workspaces:read`): `list_workspaces`, `search_docs`
 - Projects (`projects:read`): `list_projects`
 - Tasks (`tasks:read`): `list_tasks`, `get_task_details`, `get_task_video_context`
-- Task changes (`tasks:write`): `create_task`, `update_task`, `complete_task_occurrence`,
-  `link_task_dependency`, `archive_task`
+- New tasks (`tasks:write`): `create_task`
+- Task changes (`tasks:write` and the delete permission): `update_task`,
+  `complete_task_occurrence`, `link_task_dependency`, `archive_task`
 
 The first six only read. The other five create and update tasks, mark one day of a repeating task
 done, add or remove a "blocked by" link, and archive tasks. The skills remove a task
-only by archiving it, which is reversible. The connector can also delete tasks for good, with its
-own permission and a confirmation. Attachment and video-frame URLs
-are short-lived presigned links to your own files.
+only by archiving it, which asks for a confirmation and can be undone. Archiving a repeating task, or
+setting it to completed, also ends its schedule and removes its future days; unarchiving does not
+bring those back. The connector can also delete tasks for good, with its
+own permission and a confirmation. Attachment URLs are short-lived
+presigned links to your own files; video frames come back as images on
+the per-tool surface.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

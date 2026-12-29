@@ -1,12 +1,12 @@
 ---
 name: selling-on-marka
-description: "Lists an item for sale on Marka from Claude: turns the seller's facts into a draft listing, publishes it after the seller agrees, cross-posts it to their connected eBay account or Shopify store, and pauses, edits or removes listings later. Use when the user says 'sell my bike on Marka', 'create a Marka listing', 'publish my draft', 'post this to eBay from Marka', 'push my listing to Shopify', 'what am I selling on Marka', or 'take my listing down'. Needs a Marka account and the Marka connector (see setup-marka)."
+description: "Lists an item for sale on Marka from Claude: turns the seller's facts into a draft listing, publishes it after the seller agrees, and pauses, edits or removes listings later. Use when the user says 'sell my bike on Marka', 'create a Marka listing', 'publish my draft', 'what am I selling on Marka', or 'take my listing down'. Needs a Marka account and the Marka connector (see setup-marka)."
 ---
 <!-- Generated from plugins/marka/skills/selling-on-marka/SKILL.md by scripts/sync-skills.mjs. Edit the plugin copy, then run the script. -->
 
 # Sell on Marka
 
-One Marka listing is the source of truth. It can be bought on Marka (in-person pickup paid directly, or card checkout through Stripe, with pickup or shipping) and cross-posted to the seller's own eBay account or Shopify store.
+One Marka listing is the source of truth. It can be bought on Marka (in-person pickup paid directly, or card checkout through Stripe, with pickup or shipping). Cross-posting to eBay and Shopify is planned and not available yet.
 
 Tools are called directly (`marka:<tool>`) or, in Code Mode, inside `marka:execute_typescript` as `external_<tool>(...)`. If a tool is missing, see `setup-marka`.
 
@@ -28,7 +28,9 @@ Tools are called directly (`marka:<tool>`) or, in Code Mode, inside `marka:execu
 2. Call `publish_listing({ listingId })`. The first call answers `CONFIRMATION_REQUIRED` with a `confirmToken`. Repeat the same call with that token only after the seller said yes; it works once, for ten minutes.
 3. A refusal names what is missing: a confirmed email (`resend_verification_email`), a fulfilment and a payment option, stock, or Stripe onboarding for checkout (`get_connect_links({ provider: "stripe" })`). Free plans hold 50 active listings.
 
-## Cross-post
+## Cross-post (planned, not available yet)
+
+If the seller asks for eBay or Shopify, say that Marka cannot be connected to them yet. The steps below are for when it can.
 
 - **Shopify (every plan):** needs the store connected (`get_connect_links({ provider: "shopify", shopDomain })`, ask for the `.myshopify.com` address) and a location (`discover_shopify_locations`, then `save_shopify_location` with the seller's choice). Then `publish_to_shopify({ listingId })`.
 - **eBay (Pro plan):** needs eBay connected (`get_connect_links({ provider: "ebay" })`) and the three eBay policies chosen (`discover_ebay_policies`, then `save_ebay_policies` with the seller's choice, or `create_default_ebay_policies` when they have none). Then `publish_to_ebay({ listingId })`.
@@ -42,7 +44,7 @@ Tools are called directly (`marka:<tool>`) or, in Code Mode, inside `marka:execu
 
 ## Rules
 
-- Never publish, pause or remove without the seller's explicit yes for that listing.
+- Never publish, cross-post, pause or remove without the seller's explicit yes for that listing. `publish_to_ebay` and `publish_to_shopify` do not ask on the server, so ask before the call.
 - Never invent a fact, a price, or a category. Ask.
 - Links from `get_connect_links` end in `/go/<id>`, work once and expire in 15 minutes. Give them to the seller; never open them yourself.
 - `QUOTA_EXCEEDED` means a plan limit: say which, and offer `list_plans`. Never start an upgrade without being asked.

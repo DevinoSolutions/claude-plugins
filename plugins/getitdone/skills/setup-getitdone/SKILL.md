@@ -27,7 +27,7 @@ Connect the GetItDone MCP server, confirm it answers, and fix the usual reasons 
 
 ## What the sign-in asks
 
-GetItDone asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. The skills in this plugin remove a task only by archiving it, which is reversible. With the delete permission the connector can also delete tasks for good, after a confirmation.
+GetItDone asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete; billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys. Every group Claude asks for starts ticked, so untick what you do not want. The skills in this plugin remove a task only by archiving it, which can be undone. Changing, completing, linking and archiving a task need the delete permission. Archiving a repeating task, or setting it to completed, ends its schedule and removes its future days, and unarchiving does not bring those back. With the delete permission the connector can also delete tasks for good, after a confirmation.
 
 ## Verify the connection
 

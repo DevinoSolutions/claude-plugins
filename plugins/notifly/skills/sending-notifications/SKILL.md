@@ -24,7 +24,7 @@ The Notifly server's default surface lists two tools, `notifly:search_tools` and
 - `notifly:get_workflow`: the workflow's steps, channels, and status, to know what the send will do and which payload fields it uses.
 - `notifly:list_subscribers`, `notifly:get_subscriber`: find and check the recipient.
 - `notifly:list_topics`: find a topic when the user wants to send to a group.
-- `notifly:trigger_workflow`: send the workflow. Arguments: `workflowId`, `to` (a subscriberId string, a subscriber object, a topic object, or an array of up to 100), optional `payload`, optional `transactionId`, and `confirmToken` on the second call only.
+- `notifly:trigger_workflow`: send the workflow. Arguments: `workflowId`, `to` (a subscriberId string, a subscriber object, which overwrites that person's stored profile, a topic object, or an array of up to 100), optional `payload`, optional `transactionId`, and `confirmToken` on the second call only.
 - `notifly:list_notifications`: confirm the send appears in the activity feed.
 
 ## Workflow
@@ -33,7 +33,7 @@ The Notifly server's default surface lists two tools, `notifly:search_tools` and
 2. Resolve the recipient with `notifly:list_subscribers` and `notifly:get_subscriber`, or the topic with `notifly:list_topics`. Use the real `subscriberId` or topic key, never a guessed one.
 3. Build the arguments: `workflowId`, `to`, the `payload` values (ask the user for any field the workflow needs that you do not have), and a new `transactionId`.
 4. Make the first `notifly:trigger_workflow` call. It sends nothing and answers `CONFIRMATION_REQUIRED` with a short-lived `confirmToken` and `expiresInSeconds`. The result does not echo the send back, so the preview in step 5 comes from the exact arguments you built. In Code Mode it throws: catch the error in the program and return its message, for example `try { await external_trigger_workflow(args) } catch (e) { return String(e.message) }`, then read the `confirmToken` from the JSON after `CONFIRMATION_REQUIRED: `. On the full surface it is an error-flagged result. Either way this is the designed first step, not a failure.
-5. Show the user the preview in plain words, built from those arguments: which workflow, to whom (every recipient, or the topic and what it contains), on which channels, with which payload values, in which environment. State that this sends a real notification that cannot be recalled. Ask for an explicit yes.
+5. Show the user the preview in plain words, built from those arguments: which workflow, to whom (every recipient, or the topic and what it contains), on which channels, with which payload values, in which environment. State that this sends a real notification that cannot be recalled once it is delivered. Ask for an explicit yes.
 6. On a yes, call `notifly:trigger_workflow` again with exactly the same arguments, the same `transactionId`, and the `confirmToken`. In Code Mode, this call goes in its own `notifly:execute_typescript` program. Report the transaction id.
 7. Call `notifly:list_notifications` for that subscriber and show the new event and its delivery status.
 

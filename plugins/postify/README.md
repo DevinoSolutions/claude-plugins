@@ -13,7 +13,9 @@ Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-co
 
 Then ask Claude anything about your calendar. On the first tool call Claude opens the Postify
 sign-in page. Everything Claude asks for starts ticked on the consent screen, so untick what you do
-not want. A tool whose permission you did not grant is never offered in the session.
+not want. A tool whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that. After your yes it works at once when you reconnect Postify, otherwise from its next
+sign-in refresh, which can take weeks.
 
 ## What it connects
 
@@ -27,7 +29,8 @@ offered only when you granted its permission. The skills use these thirteen:
 - Posting times (`ai:generate`, computed from your own history, no AI credits): `suggest_optimal_time`
 - API docs (no scope): `search_docs`
 - Drafts and scheduling (`posts:write`): `create_draft`, `reschedule_post`
-- Publish and delete (`posts:write` plus the gates below): `publish_now`, `delete_post`
+- Publish (`posts:publish`) and delete (`posts:delete`), plus the gates below: `publish_now`,
+  `delete_post`
 
 `publish_now` and `delete_post` each need their own permission from the sign-in, and a
 confirmation on every call. A scheduled post goes out at its time without a further question.

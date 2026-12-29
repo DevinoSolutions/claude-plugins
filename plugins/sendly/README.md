@@ -50,12 +50,18 @@ offered only when you granted its scope. The main ones, by area:
 
 A new campaign is addressed to every subscribed contact until its audience is changed to a
 segment or a filter. `send_campaign` is two-step: the first call sends nothing and returns a
-confirm token; only a second call with that token, after your yes, sends. Test sends reach only
-your own verified address. Mail leaves only from domains you verified, within your project's daily and monthly
-caps. Address validation and list cleaning are metered on your Sendly plan.
+confirm token; only a second call with that token, after your yes, sends. Resuming a paused
+campaign with `manage_campaign` sends the rest without asking again, and so does retrying failed
+sends. `send_test_email` reaches only the project owner's own verified address and comes from
+Sendly's test address; the connector's campaign test goes to one member of the project. All other
+mail leaves only from domains you verified, within your project's daily and monthly caps. Address validation and list cleaning are metered on your Sendly plan.
 
 Gates: each area has its own read and write scope (for example `contacts:read` and
-`contacts:write`), and sending needs `emails:send`, `campaigns:send`, or `mailboxes:send`.
+`contacts:write`), and sending an email or a campaign needs `emails:send`, `campaigns:send`, or `mailboxes:send`.
+Some other permissions can make mail go out too: resuming a campaign or retrying its failed sends
+(`campaigns:write`), workflows (`workflows:write`), events that start a workflow (`events:write`),
+adding or resubscribing a contact when a workflow waits for that (`contacts:write`), test mail
+(`emails:test`) and answers from a hosted mailbox (`mailbox-conversations:reply`).
 `list_projects` needs no scope. Workflow, suppression, sending, mailbox, project-creation and
 API-key scopes are sensitive. These account tools
 (`create_project`, `create_mailbox`, `delete_mailbox`, `list_api_keys`, `create_api_key`,

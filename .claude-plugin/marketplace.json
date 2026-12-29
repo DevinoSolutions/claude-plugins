@@ -232,7 +232,7 @@
       "name": "uptimely",
       "source": "./plugins/uptimely",
       "displayName": "Uptimely",
-      "description": "Monitor uptime and run incidents from Claude with Uptimely: check what is down and who is on call, declare and resolve incidents with confirmation, write postmortems, and add monitors for your URLs and APIs.",
+      "description": "Monitor uptime and run incidents from Claude with Uptimely: check what is down and who is on call, declare and resolve incidents after you say yes, write postmortems, and add monitors for your URLs and APIs.",
       "category": "monitoring",
       "tags": [
         "uptime",
@@ -295,7 +295,7 @@
       "name": "snapvisor",
       "source": "./plugins/snapvisor",
       "displayName": "SnapVisor",
-      "description": "Review visual regression builds from Claude with SnapVisor: see what changed in screenshot diffs, approve or reject builds with confirmation, handle flaky changes, join review threads, and report usage.",
+      "description": "Review visual regression builds from Claude with SnapVisor: see what changed in screenshot diffs, approve or reject builds after you say yes, handle flaky changes, join review threads, and report usage.",
       "category": "testing",
       "tags": [
         "visual-testing",
@@ -484,7 +484,7 @@
       "name": "marka",
       "source": "./plugins/marka",
       "displayName": "Marka",
-      "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list, publish and cross-post to eBay or Shopify, run pickups and shipping, and find items to buy.",
+      "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list and publish on Marka, run pickups and shipping, and find items to buy.",
       "category": "productivity",
       "tags": [
         "marketplace",

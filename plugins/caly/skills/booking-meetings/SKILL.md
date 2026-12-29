@@ -16,7 +16,7 @@ Every tool in this skill comes from the `caly` MCP server, the Caly connector, a
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
 - **No `caly` tools at all:** Caly is not connected yet. Follow the `setup-caly` skill.
 
-A refused call throws an Error whose message starts with its code, for example `VALIDATION_FAILED:`.
+A refused call throws an Error whose message starts with its code, for example `VALIDATION_ERROR:`.
 
 ## Tools you will use
 
@@ -40,6 +40,6 @@ A refused call throws an Error whose message starts with its code, for example `
 ## Rules
 
 - Never call `caly:create_booking` without the user's explicit confirmation of the summary in step 5.
-- Never retry a failed `caly:create_booking` blindly. Read the error, fix the input, and confirm again if anything changed. After a `TIMEOUT` or `UPSTREAM_ERROR`, check `caly:list_bookings` for that attendee and time before trying again, so the attendee is not booked twice.
+- Never retry a failed `caly:create_booking` blindly. Read the error, fix the input, and confirm again if anything changed. After a `TIMEOUT` or `TOOL_FAILED`, check `caly:list_bookings` for that attendee and time before trying again, so the attendee is not booked twice.
 - Never invent an attendee email. Book only with details the user gave.
 - To move or cancel an existing meeting, use the `managing-bookings` skill instead of creating a second booking.

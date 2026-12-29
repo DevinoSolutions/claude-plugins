@@ -18,7 +18,7 @@ Every tool in this skill comes from the `dodomain` MCP server, the doDomain conn
 
 ## Tools you will use
 
-- `dodomain:check_domain`: the DNS provider managing the domain, the registrable zone, the connect tier it qualifies for (1 one-click OAuth, 2 Domain Connect, 3 guided manual), detection confidence, nameservers, and a provider-specific setup guide.
+- `dodomain:check_domain`: the DNS provider managing the domain, the registrable zone, the connect tier it qualifies for (1 OAuth, 2 Domain Connect, 3 all others), whether one-click setup works there (`oneClickAvailable`; some tier 3 providers have it), detection confidence, nameservers, and a provider-specific setup guide.
 - `dodomain:list_connections`: existing connections on the team, filterable by domain. Use it to see whether the domain is already connected.
 
 ## Workflow
@@ -27,7 +27,7 @@ Every tool in this skill comes from the `dodomain` MCP server, the doDomain conn
 2. Call `dodomain:check_domain` for that hostname.
 3. Call `dodomain:list_connections` filtered to the domain to see whether the team already has a connection for it.
 4. Report in this order: DNS provider, registrable zone, connect tier in plain words, what the customer will have to do for that tier, and whether a connection already exists.
-5. If the tier is 3 (guided manual), summarize the provider-specific setup guide the tool returned so the user can pass it on.
+5. If `oneClickAvailable` is false, summarize the provider-specific setup guide the tool returned so the user can pass it on.
 6. Offer the `connecting-customer-domains` skill as the next step. Do not start a session from here.
 
 ## Rules

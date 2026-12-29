@@ -20,16 +20,16 @@ A failed operation comes back as an error result whose text starts with its code
 
 ## Tools you will use
 
-- `upapi:screenshot_post` (slug `screenshot.post`, 20 units): renders a public page in headless Chromium. Input: `url` (required), `fullPage` (default false), `format` (`png` default, or `jpeg` with `quality` 1 to 100), `width` (320 to 3840, default 1280), `height` (320 to 2160, default 800), `waitUntil` (`load` default, `domcontentloaded`, or `networkidle` for lazy-rendered apps), `delayMs` (0 to 5000), `blockAds`. Returns `image` as base64, plus `format`, `width`, `height`, `bytes` and `finalUrl`.
-- `upapi:html_to_pdf_post` (slug `html-to-pdf.post`, 20 units): renders a page or a raw HTML document to PDF. Input: exactly one of `url` or `html` (up to 2 MB, with absolute or inline assets), plus `format` (`A4` default, `Letter`, `Legal`), `landscape`, `margin` (`top`, `right`, `bottom`, `left` as CSS lengths), `printBackground` (default true), `scale` (0.1 to 2), `pageRanges` (for example `1-5, 8`), `media` (`screen` default, or `print` for the site's print stylesheet). Returns `pdf` as base64, plus `pages` and `bytes`.
+- `upapi:screenshot_post` (slug `screenshot.post`, 20 units): renders a public page in headless Chromium. Input: `url` (required), `fullPage` (default false), `format` (`jpeg` default, with `quality` 1 to 100, or `png`), `width` (320 to 3840, default 1280), `height` (320 to 2160, default 800), `waitUntil` (`load` default, `domcontentloaded`, or `networkidle` for lazy-rendered apps), `delayMs` (0 to 5000), `blockAds`. Returns the picture, if it is small enough, and a link to it that works for one hour, plus `format`, `width`, `height`, `bytes` and `finalUrl`.
+- `upapi:html_to_pdf_post` (slug `html-to-pdf.post`, 20 units): renders a page or a raw HTML document to PDF. Input: exactly one of `url` or `html` (up to 2 MB, with absolute or inline assets), plus `format` (`A4` default, `Letter`, `Legal`), `landscape`, `margin` (`top`, `right`, `bottom`, `left` as CSS lengths), `printBackground` (default true), `scale` (0.1 to 2), `pageRanges` (for example `1-5, 8`), `media` (`screen` default, or `print` for the site's print stylesheet). Returns a link to the PDF that works for one hour, plus `pages` and `bytes`.
 
 ## Workflow
 
 1. Confirm what to capture: the URL (or the HTML), and for a screenshot the width (for example 390 for a phone, 1280 for a laptop) and whether the whole page or just the first screen. For a PDF, the paper size and orientation if the user cares.
 2. Call the tool once. Each call costs 20 units, so do not take several variations unless the user asked for them.
 3. Deliver the result:
-   - **Claude Code:** decode the base64 field and write it to a file the user names, or a clear default such as `screenshot.png` or `page.pdf` in the working directory, then give the path. Never print the base64 into the chat.
-   - **claude.ai, Claude Desktop, Cowork:** describe the capture (size in pixels or page count, `bytes`, `finalUrl`). Offer to save it as a file if the app can create one; do not paste the base64 string.
+   - **Claude Code:** download the link to a file the user names, or a clear default such as `screenshot.jpg` or `page.pdf` in the working directory, then give the path.
+   - **claude.ai, Claude Desktop, Cowork:** describe the capture (size in pixels or page count, `bytes`, `finalUrl`). Give the link and say that it works for one hour.
 4. If the screenshot looks unfinished (blank areas, spinners), offer one retry with `waitUntil: "networkidle"` or a `delayMs` of 500 to 2000.
 
 ## Rules

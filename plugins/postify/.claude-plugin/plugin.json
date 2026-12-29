@@ -1,7 +1,7 @@
 {
   "name": "postify",
   "displayName": "Postify",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Plan, draft, and schedule social media posts from Claude with Postify: review your content calendar, write LinkedIn, X, Instagram, Facebook, and TikTok drafts, reschedule posts, and report what performed.",
   "author": {
     "name": "Devino Solutions",

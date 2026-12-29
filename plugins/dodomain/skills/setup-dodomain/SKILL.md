@@ -27,7 +27,7 @@ Connect the doDomain MCP server, confirm it answers, and fix the usual reasons a
 
 ## What the sign-in asks
 
-doDomain asks you to sign in, then shows what this connection may do, from reading your domains and connections to creating, deleting and billing. Every group Claude asks for starts ticked, so untick what you do not want. Starting a connect session uses one unit of your monthly connection quota. Creating an app or a key shows its secret once, and plan and billing are separate permissions: leave them out if you do not want them.
+doDomain asks you to sign in, then shows what this connection may do, from reading your domains and connections to creating, deleting and billing. Every group Claude asks for starts ticked, so untick what you do not want. One unit of your monthly connection quota is used when a domain is first verified. Creating an app or a key shows its secret once, and plan and billing are separate permissions: leave them out if you do not want them.
 
 ## Verify the connection
 

@@ -16,7 +16,7 @@ Every tool in this skill comes from the `caly` MCP server, the Caly connector, a
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call.
 - **No `caly` tools at all:** Caly is not connected yet. Follow the `setup-caly` skill.
 
-A refused call throws an Error whose message starts with its code, for example `VALIDATION_FAILED:` or `NOT_FOUND:`.
+A refused call throws an Error whose message starts with its code, for example `VALIDATION_ERROR:` or `NOT_FOUND:`.
 
 ## Tools you will use
 

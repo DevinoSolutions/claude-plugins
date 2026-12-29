@@ -42,7 +42,7 @@ Most accounts see Code Mode: `tools/list` shows only `caly:search_tools` and `ca
 
 - **"Tool not found" on a named tool:** switch to `caly:search_tools` then `caly:execute_typescript` instead of retrying the direct call.
 - **`UNAUTHORIZED`, an authentication error, or no `caly` tools at all:** the connector is not connected or the sign-in expired. Repeat the steps under "Where to connect".
-- **`UPSTREAM_ERROR` or `TIMEOUT`:** Caly itself did not answer in time. Wait a moment and retry a read once; never retry a write without checking whether it landed.
+- **`TIMEOUT`:** Caly did not answer in time. **`TOOL_FAILED`:** Caly refused the request or failed; read the message. Wait a moment and retry a read once; never retry a write without checking whether it landed.
 
 ## Rules
 

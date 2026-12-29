@@ -1,8 +1,8 @@
 # Demofy plugin for Claude
 
 Turn a web address and a sentence of intent into a narrated product demo video, follow it until
-the video is ready, share it, edit it, and keep your demos in projects, with confirmation before
-anything is spent or removed.
+the video is ready, share it, edit it, and keep your demos in projects. The skills ask you
+before anything is spent or removed.
 
 ## Install
 
@@ -15,14 +15,15 @@ Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-co
 
 Then ask Claude about your demos. On the first tool call Claude opens Demofy's sign-in. You sign
 in to Demofy, then Demofy shows the app asking and the permissions it wants, grouped (read your
-data; create and edit; delete, publish or send; billing; account; members; connected services;
+library and account; create and edit; delete; billing and plan; account; members; connected services;
 support tickets; API keys). Untick any group you do not want; a tool whose permission you did not
-grant is never registered.
+grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 
 Remote MCP server `https://app.demofy.io/api/mcp` (OAuth 2.1 with PKCE and dynamic client
-registration). With every permission granted it reaches 80 tools. The ones the skills use:
+registration). With every permission granted it reaches more than 100 tools. The ones the skills use:
 
 - Demos (read): `demofy_list_demos`, `demofy_demo_status`, `demofy_get_script`, `demofy_propose_edit`
 - Making a demo: `refine_prompt`, `demofy_create_demo`, `demofy_answer_sign_in`, `share_demo`

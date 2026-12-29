@@ -1,7 +1,7 @@
 {
   "name": "getitdone",
   "displayName": "GetItDone",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Manage tasks from Claude with GetItDone: see what is due, in progress, and blocked, open a task in full, turn notes into tasks, link dependencies, mark habits done, and look up the GetItDone API docs.",
   "author": {
     "name": "Devino Solutions",

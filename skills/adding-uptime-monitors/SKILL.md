@@ -24,7 +24,7 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 - `uptimely:uptimely_project_list`: the projects this connection can reach, to get the `projectId`.
 - `uptimely:uptimely_monitor_list`: existing monitors, to avoid a duplicate.
 - `uptimely:uptimely_monitor_target_list`: the targets existing monitors check.
-- `uptimely:uptimely_monitor_create`: create the monitor record. It writes to the project but does not itself contact the URL.
+- `uptimely:uptimely_monitor_create`: create the monitor record. Checks of the URL start after that, and project members are emailed when it goes down: say so before the yes.
 - `uptimely:uptimely_monitor_get`: read the new monitor back.
 - `uptimely:uptimely_run_monitor_probe`: run an on-demand check of the new monitor. It makes a real request to the URL.
 

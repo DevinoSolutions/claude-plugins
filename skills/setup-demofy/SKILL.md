@@ -31,9 +31,9 @@ Demofy is not in the Connectors Directory yet. Add it as a custom connector:
 
 ## What the sign-in asks
 
-Demofy asks you to sign in the way you usually do (Google, Apple, or email). It then shows the app asking and the permissions it wants, grouped: Read your data; Create and edit; Delete, publish or send; Billing and subscription; Profile, preferences, account deletion; Members and invites; Connected services; Support tickets; API keys. Every group the app asked for starts ticked. Untick anything you do not want; a tool whose permission you did not grant is never registered. Settings > Connected apps in Demofy lists every app you approved, with the workspaces it acts in, and disconnects it.
+Demofy asks you to sign in the way you usually do (Google, Apple, or email). It then shows the app asking and the permissions it wants, grouped: Read your library and account; Create and edit; Delete; Billing and plan; Profile, preferences, deleting everything or the account; Members and invites; Connected services; Support tickets; API keys. Every group the app asked for starts ticked. Untick anything you do not want; a tool whose permission you did not grant stays off until you allow it: Claude can send you a link for that, and after your yes it works in the same connection. Settings > Connected apps in Demofy lists every app you approved, with the workspaces it acts in, and disconnects it.
 
-Making a demo needs "Read your data" and "Create and edit". Cancelling or deleting a demo needs "Delete, publish or send", and every destructive call still asks for a second, confirmed call.
+Making a demo needs "Read your library and account" and "Create and edit". Cancelling or deleting a demo needs "Delete" and a second, confirmed call.
 
 ## Verify the connection
 

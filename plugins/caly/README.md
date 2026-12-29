@@ -1,7 +1,7 @@
 # Caly plugin for Claude
 
-Find open times, book meetings, and review, reschedule, or cancel bookings in Caly, with
-confirmation before anything reaches an attendee.
+Find open times, book meetings, and review, reschedule, or cancel bookings in Caly. The
+skills ask you before anything reaches an attendee.
 
 ## Install
 
@@ -42,11 +42,11 @@ two calls: the first returns `CONFIRMATION_REQUIRED` with a `confirmToken` that 
 minutes and bound to the exact arguments, and only a second call carrying that token cancels.
 The skills in this plugin show you what will happen and wait for your yes before every write.
 
-By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
-`execute_typescript`, and the tools above are called inside `execute_typescript` as
-`external_<name>` functions (for example `external_find_available_slots`) with the same
-validation and confirmation. A failed call throws an Error whose message starts with its code:
-`UNAUTHORIZED`, `NOT_FOUND`, `VALIDATION_FAILED`, `UPSTREAM_ERROR`, `CONFIRMATION_REQUIRED`, or
+The server lists its tools by name. It also offers Code Mode: with `search_tools` and
+`execute_typescript`, Claude can call several of the tools above in one program, as
+`external_<name>` functions (for example `external_find_available_slots`), with the same
+validation and confirmation. A failed call throws an Error whose message starts with its code, for example
+`UNAUTHORIZED`, `NOT_FOUND`, `VALIDATION_ERROR`, `TOOL_FAILED`, `CONFIRMATION_REQUIRED`, or
 `TIMEOUT`. The skills handle both surfaces.
 
 The MCP server stores no tokens. Access keeps renewing while you

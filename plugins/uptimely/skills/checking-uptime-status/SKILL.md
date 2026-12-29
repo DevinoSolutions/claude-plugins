@@ -16,7 +16,7 @@ Every tool in this skill comes from the `uptimely` MCP server, the Uptimely conn
 - **"Tool not found":** switch to the Code Mode route instead of retrying the direct call. If `uptimely:search_tools` does not return the tool either, its OAuth scope was not granted; the user reconnects Uptimely and approves that scope.
 - **No `uptimely` tools at all:** Uptimely is not connected yet. Follow the `setup-uptimely` skill.
 
-The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. Batch independent reads with `Promise.all`, for example the overview, monitor list, and open incidents in one program. A denied call throws an Error whose message starts with its code, such as `PROJECT_ACCESS_DENIED:`. If the operations are listed as individual tools instead, call them directly.
+The Uptimely server's default surface lists two tools, `uptimely:search_tools` and `uptimely:execute_typescript`. Call `uptimely:search_tools` for the declarations, then call each operation below as `external_<name>(...)` inside a `uptimely:execute_typescript` program. Batch independent reads with `Promise.all`, for example the overview, monitor list, and open incidents in one program. A denied call throws an Error whose message starts with its code, such as `NOT_FOUND:`. If the operations are listed as individual tools instead, call them directly.
 
 ## Tools you will use
 
@@ -47,6 +47,6 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 ## Rules
 
 - Never call a write operation from this skill: `uptimely:uptimely_monitor_create`, `uptimely:uptimely_run_monitor_probe`, `uptimely:uptimely_incident_declare`, `uptimely:uptimely_incident_state_change`, `uptimely:uptimely_incident_postmortem_save`, `uptimely:uptimely_alert_create`, or `uptimely:uptimely_alert_state_change`.
-- `PROJECT_ACCESS_DENIED` means the id is wrong or the account is not a member. Use `uptimely:uptimely_project_list` to pick a valid id; never guess one.
+- `NOT_FOUND` for a project means the id is wrong or the account is not a member. Use `uptimely:uptimely_project_list` to pick a valid id; never guess one.
 - Report times in the user's timezone and say which one you used.
 - Report only what the tools return. Do not estimate uptime percentages the data does not contain.

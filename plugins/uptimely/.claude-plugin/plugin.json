@@ -1,8 +1,8 @@
 {
   "name": "uptimely",
   "displayName": "Uptimely",
-  "version": "1.1.2",
-  "description": "Monitor uptime and run incidents from Claude with Uptimely: check what is down and who is on call, declare and resolve incidents with confirmation, write postmortems, and add monitors for your URLs and APIs.",
+  "version": "1.1.3",
+  "description": "Monitor uptime and run incidents from Claude with Uptimely: check what is down and who is on call, declare and resolve incidents after you say yes, write postmortems, and add monitors for your URLs and APIs.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca",

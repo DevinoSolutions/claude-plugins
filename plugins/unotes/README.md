@@ -1,7 +1,8 @@
 # uNotes plugin for Claude
 
 Search the uNotes study library, read documents, and check your flashcards, quizzes, streak, and
-quota. The skills in this plugin only read; the connector can also create and change things.
+quota. The skills in this plugin read; one of them can also make flashcards or a quiz on
+uNotes, after your yes. The connector can also create and change other things.
 
 ## Install
 
@@ -13,13 +14,13 @@ quota. The skills in this plugin only read; the connector can also create and ch
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-unotes`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/unotes). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about a course or your study data. On the first tool call Claude opens the
-uNotes sign-in page; pick the scopes you want on the consent screen. A tool whose scope you did
-not grant is never registered for the session.
+uNotes sign-in page; pick the scopes you want on the consent screen. A tool whose scope you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 
 Remote MCP server `https://unotes.net/api/mcp` (OAuth 2.1 with PKCE). Each tool is
-listed only when you granted its scope. The skills use these eight, which only read:
+listed only when you granted its scope. The skills use these eight to read:
 
 - Library (`search:read`): `search_library`
 - Schools and courses (`library:read`): `list_schools_courses`
@@ -30,13 +31,14 @@ listed only when you granted its scope. The skills use these eight, which only r
 - Quota (`profile:read`): `get_quota_status`
 
 The connector has more tools: they make flashcards and quizzes, upload documents, and edit or
-delete your own content, each only with the permission you gave at sign-in. Flashcard sets made
-this way are public in the uNotes library.
+delete your own content, each only with your permission. Flashcard sets and
+quizzes made this way are public in the uNotes library.
 
 `search_library` searches the shared uNotes library of completed public documents, not only
 your own uploads. `list_schools_courses` searches or lists the public school and course catalog
-by name or course code; it is not limited to your own school. Flashcards, quizzes, streak, and
-quota are always scoped to your account. `get_document_content` returns at most 12,000
+by name or course code; it is not limited to your own school. Flashcards, streak, and quota are
+your own. `list_my_quizzes` returns the quizzes of courses where you uploaded documents, also ones
+made by others. `get_document_content` returns at most 12,000
 characters of a document. Requests are rate-limited per user.
 
 Disconnecting the uNotes connector in Claude ends the calls. To clear the stored grant as well,

@@ -1,7 +1,7 @@
 # Uptimely plugin for Claude
 
 Check monitors, incidents, alerts, maintenance, and on-call in Uptimely, and run incident
-response with confirmation.
+response. The skills ask you before they declare or resolve an incident.
 
 ## Install
 
@@ -13,8 +13,8 @@ response with confirmation.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-uptimely`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/uptimely). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about a project. On the first tool call Claude opens the Uptimely sign-in page;
-everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A
-tool whose permission you did not grant is never offered in the session.
+everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A tool whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 
@@ -38,7 +38,8 @@ offered only when you granted its permission. The skills use these twenty:
 the project it acts on (`projectId`); there is no current project. Access is re-checked against
 your Uptimely membership on every call.
 
-The write tools work as soon as you grant their scopes at sign-in, so grant only what you want.
+The write tools work once you grant their scopes at sign-in, if your role in the project allows it, so
+grant only what you want.
 Six write tools reach outside Uptimely: a probe hits
 a real URL, and declaring an incident, saving a postmortem, or changing incident or alert state
 can notify real people and change what a public status page shows. The skills in this plugin ask

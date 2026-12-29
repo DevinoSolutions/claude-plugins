@@ -5,7 +5,7 @@ description: "Creates, updates, links, completes, and archives GetItDone tasks, 
 
 # Capture and update GetItDone tasks
 
-Make changes to the user's tasks after showing them what will change. Needs the `tasks:write` scope, plus `projects:read` to file tasks under a project.
+Make changes to the user's tasks after showing them what will change. Creating needs the `tasks:write` scope; changing, completing, linking or archiving a task also needs the delete permission. Also needs `projects:read` to file tasks under a project.
 
 ## Connecting and calling the tools
 
@@ -43,8 +43,8 @@ If the tool list shows only `getitdone:search_tools` and `getitdone:execute_type
 
 ## Rules
 
-- This skill never deletes a task for good. If the user asks to delete a task, offer to archive it and say archive is reversible.
+- This skill never deletes a task for good. If the user asks to delete a task, offer to archive it and say it can be unarchived. For a repeating task, say first that archiving ends its schedule and removes its future days, and that unarchiving does not bring them back.
 - Resolve relative dates ("Friday", "yesterday", "next week") to a calendar date and state it before writing.
 - If a dependency link is refused because it would create a loop, report which tasks form the loop.
-- If the write operations are missing, the user did not grant `tasks:write`. Say so and tell them to reconnect with that scope.
+- If the write operations are missing, the user did not grant `tasks:write`, or not the delete permission that changing, completing, linking and archiving also need. Say so and tell them to reconnect with that scope.
 - A `SCOPE_MISSING` result names the scope needed. Pass that on instead of retrying.

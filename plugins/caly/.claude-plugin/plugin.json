@@ -1,7 +1,7 @@
 {
   "name": "caly",
   "displayName": "Caly",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Schedule meetings from Claude with Caly: find open times on your event types, book calls with the right time zone, and review, reschedule, or cancel bookings after you confirm.",
   "author": {
     "name": "Devino Solutions",

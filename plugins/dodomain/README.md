@@ -13,7 +13,8 @@ Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-co
 
 Then ask Claude about a domain or your connections. On the first tool call Claude opens the
 doDomain sign-in page. Everything Claude asks for starts ticked on the consent screen, so untick
-what you do not want. A tool whose permission you did not grant is never offered in the session.
+what you do not want. A tool whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 
@@ -28,8 +29,9 @@ registered only when you granted its scope. The skills use these seven:
   `verify_connect_session`
 - Recheck connections (`connections:write`): `reverify_connection`
 
-The first four only read. `create_connect_session` counts against your plan's monthly
-connection quota. Verification checks are rate limited; a repeated recheck is told how many
+The first four only read. `create_connect_session` uses none of your plan's monthly
+connection quota, but is refused once the quota is used up. One unit is used when a domain is first
+verified. Verification checks are rate limited; a repeated recheck is told how many
 seconds to wait. With the permissions for it, the connector can also
 create an app or a key, whose secret is shown once, and open your plan and billing.
 

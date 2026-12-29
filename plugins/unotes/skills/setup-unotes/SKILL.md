@@ -27,7 +27,7 @@ Connect the uNotes MCP server, confirm it answers, and fix the usual reasons a u
 
 ## What the sign-in asks
 
-uNotes asks you to sign in, then shows what this connection may do: reading (library search, schools and courses, documents, flashcards, quizzes, study streak, quota) and creating or changing things in your account. The skills in this plugin only read.
+uNotes asks you to sign in, then shows what this connection may do: reading (library search, schools and courses, documents, flashcards, quizzes, study streak, quota), creating or changing things in your account, and, each with its own permission, deleting, billing, account, connected services, support and API keys. The skills in this plugin read; one of them can also make flashcards or a quiz on uNotes, after your yes.
 
 ## Verify the connection
 

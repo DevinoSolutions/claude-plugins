@@ -1,7 +1,7 @@
 {
   "name": "notifly",
   "displayName": "Notifly",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Check and send notifications from Claude with Notifly: see whether an email, SMS, push, or in-app notification reached a subscriber, review workflows and topics, and send a workflow after a two-step confirmation.",
   "author": {
     "name": "Devino Solutions",

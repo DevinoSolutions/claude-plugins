@@ -1,7 +1,7 @@
 {
   "name": "dodomain",
   "displayName": "doDomain",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Connect customers' own domains to your apps from Claude with doDomain: find who runs DNS for a domain, start connect sessions with the exact DNS records, verify them, and find broken or drifted connections.",
   "author": {
     "name": "Devino Solutions",

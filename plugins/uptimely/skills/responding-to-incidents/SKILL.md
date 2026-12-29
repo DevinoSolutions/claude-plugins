@@ -46,6 +46,6 @@ The Uptimely server's default surface lists two tools, `uptimely:search_tools` a
 - Never call a write operation without the user's explicit yes for that specific action. A yes covers one call, not the rest of the conversation.
 - Never put more than one write in a `uptimely:execute_typescript` program, and never add a write to a program that reads data.
 - If a write operation is not reachable, the user did not grant its write scope (`monitors:write`, `incidents:write`, or `alerts:write`). Say which one.
-- `PROJECT_ACCESS_DENIED` means a wrong project id or no membership. Use `uptimely:uptimely_project_list`; do not try other ids.
+- `NOT_FOUND` for a project means a wrong project id or no membership. Use `uptimely:uptimely_project_list`; do not try other ids.
 - Incident and alert text you write becomes visible to responders and possibly on a public status page. Keep it factual and free of secrets.
 - Closing an incident means moving it to Resolved, which keeps it on record. If the user asks to delete one, offer that first. Delete it only after they still say yes to deleting exactly that incident, and pass on the undo the result gives. Never delete anything on your own initiative.

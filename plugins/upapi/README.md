@@ -37,11 +37,14 @@ ticked allow: usage, API keys, members, products, hosted functions, connected se
 plan. Some of them delete things or start a purchase; the skills use none of these.
 
 Every operation call spends units of the workspace's monthly quota; its description states the
-cost. Screenshots and PDFs come back as base64 bytes, not as files. Transcription takes a public
+cost. A screenshot comes back as a picture, if it is small enough, and a link; a PDF as
+a link. upAPI stores that file so the link works. The link works for one hour; the
+file is deleted about two to three hours after it was made. Transcription takes a public
 audio or video URL of up to two hours: short clips return the transcript in the same call,
 longer ones return a `jobId` to poll, and a job is kept for 24 hours. PDF, OCR, and transcription
 are meant for your own documents and media, not ID documents, medical records, or payment-card
-details; upAPI does not keep the file after the call.
+details. upAPI does not keep the file you send after the call; the extracted text may stay in its response
+cache for up to 24 hours.
 
 A failed operation returns a normal tool result marked as an error, with text that starts with
 upAPI's error code, for example `INVALID_INPUT`, `QUOTA_EXCEEDED`, `RATE_LIMITED` (with the wait

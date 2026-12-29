@@ -28,7 +28,7 @@ Connect the Sendly MCP server, confirm it answers, and fix the usual reasons a S
 
 ## What the sign-in asks
 
-Sendly asks you to sign in, then shows a read and a write scope for each area (contacts, campaigns, workflows, domains, and so on) plus send scopes. Everything Claude asks for starts ticked. Workflow, suppression, sending, mailbox, project-creation, and API-key scopes are sensitive: untick what you do not need. A campaign goes out only after you confirm the recipient count.
+Sendly asks you to sign in, then shows what this connection may do, in groups: read; create and edit; delete (this also covers sending); billing and plan; profile and account deletion; members and invites; connected services; support tickets; API keys; and, listed by name, reading and answering the mail in the user's hosted mailboxes. Everything Claude asks for starts ticked, so untick what you do not want. Sending a campaign asks you to confirm first. Resuming a paused campaign does not ask again.
 
 ## Verify the connection
 

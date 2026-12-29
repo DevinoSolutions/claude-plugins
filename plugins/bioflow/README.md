@@ -12,8 +12,8 @@ Edit, publish, and measure your BioFlow link-in-bio pages.
 Other ways in: the Claude plugin directory and the `anthropics/claude-plugins-community` marketplace once approved, skills only with `npx skills add DevinoSolutions/claude-plugins --skill setup-bioflow`, or the connector alone through the [Connectors Directory listing](https://claude.ai/directory/connectors/bioflow). See the [repository README](../../README.md#install) for each path.
 
 Then ask Claude about your page. On the first tool call Claude opens the BioFlow sign-in page;
-everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A
-tool whose permission you did not grant is never offered in the session.
+everything Claude asks for starts ticked on the consent screen, so untick what you do not want. A tool whose permission you did not grant stays off until you allow it: Claude can send
+you a link for that, and after your yes it works in the same connection.
 
 ## What it connects
 

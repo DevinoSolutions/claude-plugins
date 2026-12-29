@@ -31,9 +31,9 @@ Add Marka as a custom connector:
 
 ## What the sign-in asks
 
-Marka asks you to sign in the usual way, then shows the client asking and where it will send you back to, with one checkbox per permission tier: Read your library and account (always on); Create and edit; Delete; Billing and plan; Profile, preferences, account deletion; Connected services; Support tickets; API keys. Untick any tier you do not want. A tool whose tier you did not grant answers `SCOPE_MISSING`. Settings > Connected apps in Marka lists every client you approved and disconnects it at once.
+Marka asks you to sign in the usual way, then shows the client asking and where it will send you back to, with one checkbox per permission tier: Read your data (always on); Create and edit; Delete, publish or send; Billing and subscription; Profile, preferences, account deletion; Connected services; Support tickets; API keys. Untick any tier you do not want. A tool whose tier you did not grant answers `SCOPE_MISSING`. Settings > Connected apps in Marka lists every client you approved and disconnects it at once.
 
-Browsing and searching needs only Read. Drafting a listing needs Create and edit. Publishing, pausing or removing a listing and cancelling an order need Delete, and each of those still asks for a second, confirmed call.
+Browsing and searching needs only Read. Drafting a listing needs Create and edit. Publishing, pausing or removing a listing and cancelling an order need Delete, publish or send, and each of those still asks for a second, confirmed call.
 
 ## Verify the connection
 

@@ -1,8 +1,8 @@
 {
   "name": "marka",
   "displayName": "Marka",
-  "version": "1.0.1",
-  "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list and publish on Marka, run pickups and shipping, and find items to buy.",
+  "version": "1.0.0",
+  "description": "Buy and sell second-hand items from Claude with Marka: write listings, compare eBay, Etsy and Amazon.ca fees in Canada, check e-Transfer scams, then list, publish and cross-post to eBay or Shopify, run pickups and shipping, and find items to buy.",
   "author": {
     "name": "Devino Solutions",
     "email": "support@devino.ca",

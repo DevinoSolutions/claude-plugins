@@ -1,6 +1,6 @@
 # Marka plugin for Claude
 
-Buy and sell second-hand items from Claude. Three skills work with no account at all, on Marka's free public tools: compare seller fees in Canada, check an e-Transfer or buyer message for known scams, and write a listing from your notes. With a Marka account, the connector lists and publishes items, runs pickups and shipping, and finds items to buy. The skills ask you before anything is published, cancelled or removed. Cross-posting to eBay and Shopify and buying carrier labels through Easyship are planned and not available yet.
+Buy and sell second-hand items from Claude. Three skills work with no account at all, on Marka's free public tools: compare seller fees in Canada, check an e-Transfer or buyer message for known scams, and write a listing from your notes. With a Marka account, the connector lists and publishes items, cross-posts them to eBay or Shopify, runs pickups and shipping, and finds items to buy, with confirmation before anything is published, cancelled or removed.
 
 ## Install
 
@@ -23,13 +23,13 @@ These call Marka's free tools at `https://joinmarka.com/api/tools/*` (no key, no
 
 ## With a Marka account
 
-Remote MCP server `https://joinmarka.com/api/mcp` (OAuth 2.1 with PKCE and dynamic client registration). On the first tool call Claude opens Marka's sign-in. Marka then shows the client asking and one checkbox per permission tier (read your library and account; create and edit; delete; billing and plan; account; connected services; support tickets; API keys). Read is always on; untick any other tier you do not want.
+Remote MCP server `https://joinmarka.com/api/mcp` (OAuth 2.1 with PKCE and dynamic client registration). On the first tool call Claude opens Marka's sign-in. Marka then shows the client asking and one checkbox per permission tier (read your data; create and edit; delete, publish or send; billing; account; connected services; support tickets; API keys). Read is always on; untick any other tier you do not want.
 
-By default the server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typescript`, and the operations are called inside `execute_typescript` as `external_<name>` functions with the same permissions. Publishing on Marka, pausing, removing and cancelling take two calls: the first returns `CONFIRMATION_REQUIRED` with a `confirmToken` valid for ten minutes, and the skills show you what will happen and wait for your yes before the second. Anything that needs your browser (card checkout, connecting Stripe) comes back as a one-time link.
+By default the server runs in Code Mode: `tools/list` shows `search_tools` and `execute_typescript`, and the operations are called inside `execute_typescript` as `external_<name>` functions with the same permissions. Publishing, pausing, removing and cancelling take two calls: the first returns `CONFIRMATION_REQUIRED` with a `confirmToken` valid for ten minutes, and the skills show you what will happen and wait for your yes before the second. Anything that needs your browser (card checkout, connecting eBay, Shopify, Stripe or Easyship) comes back as a one-time link.
 
 | Skill | Use it when |
 |---|---|
-| `selling-on-marka` | "Sell my bike on Marka", "Publish my draft", "Take my listing down" |
+| `selling-on-marka` | "Sell my bike on Marka", "Publish my draft", "Post this listing to eBay", "Take my listing down" |
 | `running-marka-orders` | "Do I have new orders?", "Set the pickup for Saturday", "The buyer is here with a code", "Ship this order" |
 | `buying-on-marka` | "Find a used road bike under $400", "Message the seller", "Buy it" |
 | `setup-marka` | "Connect Marka to Claude", "Marka tools are missing", "Tool not found" |

@@ -1,6 +1,6 @@
 ---
 name: running-marka-orders
-description: "Runs a seller's Marka orders from Claude: lists new orders, accepts or cancels them, sets up an in-person pickup and completes the handover with the buyer's one-time code, or packs and ships a shipping order with the seller's own carrier and its tracking number. Use when the user says 'do I have new Marka orders', 'accept the order', 'set the pickup for Saturday', 'the buyer is here with a code', 'ship this order', or 'where is the parcel'. Needs a Marka account and the Marka connector (see setup-marka)."
+description: "Runs a seller's Marka orders from Claude: lists new orders, accepts or cancels them, sets up an in-person pickup and completes the handover with the buyer's one-time code, or packs and ships a shipping order with a carrier label and tracking. Use when the user says 'do I have new Marka orders', 'accept the order', 'set the pickup for Saturday', 'the buyer is here with a code', 'ship this order', 'buy a label', or 'where is the parcel'. Needs a Marka account and the Marka connector (see setup-marka)."
 ---
 
 # Run Marka orders
@@ -29,7 +29,7 @@ Tools are called directly (`marka:<tool>`) or, in Code Mode, inside `marka:execu
 ## Shipping orders
 
 1. `pack_order({ orderId })` once the item is packed.
-2. Carrier quotes and labels through Easyship are planned and not available yet: say so if the seller asks, and go to step 4. Once they are there: with Easyship connected (`get_connect_links({ provider: "easyship" })`), `get_shipping_rates` quotes carriers for the seller's real ship-from address and parcel size. Ask for them; never use placeholders.
+2. With Easyship connected (`get_connect_links({ provider: "easyship" })`), `get_shipping_rates` quotes carriers for the seller's real ship-from address and parcel size. Ask for them; never use placeholders.
 3. `buy_shipping_label` buys the label the seller picks; the cost goes to their Easyship account, so confirm the courier and price first. `cancel_shipping_label` voids an unused one.
 4. Without a bought label, `dispatch_shipment` records the carrier and tracking number the seller gives you. The buyer is emailed.
 5. `track_shipment` checks a tracking number or Easyship shipment id.

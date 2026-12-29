@@ -30,12 +30,12 @@ offered only when you granted its permission. The skills use these eleven:
 
 The first six only read. The other five create and update tasks, mark one day of a repeating task
 done, add or remove a "blocked by" link, and archive tasks. The skills remove a task
-only by archiving it, which asks for a confirmation and can be undone. Archiving a repeating task, or
-setting it to completed, also ends its schedule and removes its future days; unarchiving does not
-bring those back. The connector can also delete tasks for good, with its
-own permission and a confirmation. Attachment URLs are short-lived
-presigned links to your own files; video frames come back as images on
-the per-tool surface.
+only by archiving it, which asks for a confirmation. It can be unarchived. When a skill archives a
+repeating task, or sets it to completed, its schedule ends and its open future days are removed;
+unarchiving does not bring those back, only a new schedule does. With the same delete permission,
+the connector can also delete tasks for good, after a confirmation. Attachment URLs are links to the
+files on tasks you can open; anyone who has the link can use it until it expires. Video frames come
+back as images on the per-tool surface.
 
 By default the server runs in Code Mode: `tools/list` shows two tools, `search_tools` and
 `execute_typescript`, and the tools above are called inside `execute_typescript` as

@@ -1,12 +1,12 @@
 ---
 name: capturing-tasks
-description: "Creates, updates, links, completes, and archives GetItDone tasks, showing extracted tasks before creating them and asking before archiving. Use when the user asks to 'turn these meeting notes into tasks', 'add a task', 'create a to-do', 'add a repeating habit', 'T-123 is waiting on T-120', 'mark this done', 'I did my workout yesterday', 'change the due date', or 'archive finished tasks'. Archives, never deletes."
+description: "Creates, updates, links, completes, and archives GetItDone tasks, showing extracted tasks before creating them and asking before archiving. Use when the user asks to 'turn these meeting notes into tasks', 'add a task', 'create a to-do', 'add a repeating habit', 'T-123 is waiting on T-120', 'mark this done', 'I did my workout yesterday', 'change the due date', or 'archive finished tasks'. Archives tasks instead of deleting them; archiving or completing a repeating task ends its schedule and removes its future days."
 ---
 <!-- Generated from plugins/getitdone/skills/capturing-tasks/SKILL.md by scripts/sync-skills.mjs. Edit the plugin copy, then run the script. -->
 
 # Capture and update GetItDone tasks
 
-Make changes to the user's tasks after showing them what will change. Creating needs the `tasks:write` scope; changing, completing, linking or archiving a task also needs the delete permission. Also needs `projects:read` to file tasks under a project.
+Make changes to the user's tasks after telling them what will change. Creating needs the `tasks:write` scope; changing, completing, linking or archiving a task also needs the delete permission. Also needs `projects:read` to file tasks under a project.
 
 ## Connecting and calling the tools
 
@@ -44,7 +44,7 @@ If the tool list shows only `getitdone:search_tools` and `getitdone:execute_type
 
 ## Rules
 
-- This skill never deletes a task for good. If the user asks to delete a task, offer to archive it and say it can be unarchived. For a repeating task, say first that archiving ends its schedule and removes its future days, and that unarchiving does not bring them back.
+- This skill does not delete tasks. If the user asks to delete a task, offer to archive it and say it can be unarchived. For a repeating task, say first that archiving it, or setting it to completed, ends its schedule and removes its open future days, and that they come back only after unarchiving or reopening it and setting a new schedule.
 - Resolve relative dates ("Friday", "yesterday", "next week") to a calendar date and state it before writing.
 - If a dependency link is refused because it would create a loop, report which tasks form the loop.
 - If the write operations are missing, the user did not grant `tasks:write`, or not the delete permission that changing, completing, linking and archiving also need. Say so and tell them to reconnect with that scope.

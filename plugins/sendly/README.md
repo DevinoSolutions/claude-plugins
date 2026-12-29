@@ -2,7 +2,9 @@
 
 Run your Sendly email workspace: contacts, campaigns, workflows, deliverability, and analytics.
 
-This plugin can send real email. Every skill that sends asks you first.
+This plugin can send real email. Sending a campaign or an email asks for your confirmation first.
+Not everything does: for example, Sendly itself sends test mail and retries failed sends without a
+confirmation step. The campaign skill still asks you before it sends a test.
 
 ## Install
 
